@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinity hiring hub</title>
+<meta name="claude:search" content="A knowledge hub for how hiring runs at Infinity. It shows the path a candidate takes, step guides with tick-off boxes, copy-ready outreach messages with fill-in fields, a hiring bar score calculator, the open roles with their links, a glossary, a ten-question quiz and a searchable library of the hiring docs, sheets and folders in Google Drive. A reference page with a side menu and a search box, also called a hiring wiki or onboarding guide.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="infinity-icon.png">
+<style>
+/* Infinity brand: gold on warm ivory, Space Grotesk text, inscriptional serif for the wordmark line.
+   Layout idea: fixed side menu of sections, one reading column, link rows that look like a file list. */
+:root {
+  --bg: #f8f6ef;
+  --surface: #ffffff;
+  --ink: #1f1a11;
+  --muted: #5b513d;
+  --line: #e6dfcd;
+  --gold: #c5973c;
+  --accent: #8c6a2a;
+  --accent-soft: #f4ecd9;
+  --glow-a: rgba(197, 151, 60, 0.08);
+  --glow-b: rgba(140, 106, 42, 0.08);
+  --good: #2f6b3a;
+  --bad: #a13a2a;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mark: "Cinzel", "Trajan Pro", Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14110a;
+    --surface: #1f1a11;
+    --ink: #f4efe2;
+    --muted: #b9ad93;
+    --line: #3a3221;
+    --gold: #c5973c;
+    --accent: #e0b862;
+    --accent-soft: #2c2413;
+    --glow-a: rgba(197, 151, 60, 0.10);
+    --glow-b: rgba(140, 106, 42, 0.10);
+    --good: #86c592;
+    --bad: #e59180;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14110a;
+  --surface: #1f1a11;
+  --ink: #f4efe2;
+  --muted: #b9ad93;
+  --line: #3a3221;
+  --gold: #c5973c;
+  --accent: #e0b862;
+  --accent-soft: #2c2413;
+  --glow-a: rgba(197, 151, 60, 0.10);
+  --glow-b: rgba(140, 106, 42, 0.10);
+    --good: #86c592;
+    --bad: #e59180;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 16% 18%, var(--glow-a), transparent 34%), radial-gradient(circle at 92% 0%, var(--glow-b), transparent 26%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 40px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+nav.side {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14.5px;
+}
+nav.side .brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--gold);
+}
+nav.side .brand img { width: 100%; max-width: 200px; height: auto; display: block; }
+nav.side .brand .motto {
+  font-family: var(--mark);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+nav.side .brand .hub {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 4px;
+}
+nav.side a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+}
+nav.side a:hover { color: var(--ink); background: var(--accent-soft); }
+nav.side a.on { color: var(--accent); border-left-color: var(--gold); background: var(--accent-soft); font-weight: 500; }
+main { display: flex; flex-direction: column; gap: 56px; min-width: 0; }
+section { scroll-margin-top: 20px; display: flex; flex-direction: column; gap: 18px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+h1 { font-family: var(--display); font-weight: 600; font-size: 38px; line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.005em; padding-top: 14px; border-top: 2px solid var(--gold); }
+h3 { font-size: 16px; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+.lede { font-size: 17.5px; color: var(--muted); }
+.note { font-size: 14px; color: var(--muted); }
+
+/* search */
+.search { display: flex; flex-direction: column; gap: 10px; }
+.search label { font-size: 14px; font-weight: 500; }
+.search input {
+  width: 100%;
+  max-width: 560px;
+  font: inherit;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+#results { display: flex; flex-direction: column; gap: 8px; }
+#results[hidden] { display: none; }
+
+/* link rows */
+.rows { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 14px;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.row:first-child { border-top: 0; }
+.row .what { font-size: 14px; color: var(--muted); display: block; }
+.row a { font-weight: 500; overflow-wrap: anywhere; }
+.kind {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 0;
+  text-align: center;
+}
+.kind.folder { color: var(--accent); border-color: var(--gold); background: var(--accent-soft); }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+/* start cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.card {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.card:hover { background: var(--accent-soft); }
+.card b { color: var(--ink); font-weight: 600; }
+.card span { font-size: 14px; color: var(--muted); }
+
+/* path */
+.path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; counter-reset: step; list-style: none; padding: 0; margin: 0; }
+.path li {
+  counter-increment: step;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 14.5px;
+}
+.path li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--mark);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--gold);
+}
+.path b { font-size: 16px; display: block; margin-bottom: 4px; }
+
+/* guides */
+.guide { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 20px; }
+.guide ol, .guide ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 7px; max-width: 70ch; }
+.guide .src { font-size: 14px; color: var(--muted); }
+.updated { font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-left: 3px solid var(--gold); background: var(--surface); border-radius: 0 8px 8px 0; padding: 9px 14px; max-width: none; }
+.updated b { color: var(--ink); font-weight: 600; }
+.check { display: flex; flex-direction: column; gap: 8px; }
+.check h4 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); }
+.gloss { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 28px; }
+.gloss > div { padding: 11px 0; border-top: 1px solid var(--line); }
+.gloss dt { font-weight: 600; }
+.gloss dd { margin: 2px 0 0; font-size: 14.5px; color: var(--muted); }
+.picks a.pick, .chips a.pick {
+  font-size: 14px; padding: 5px 12px; border: 1px solid var(--gold); border-radius: 999px;
+  background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.chips a.pick:hover { background: var(--accent-soft); }
+.guide[hidden] { display: none; }
+input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; margin: 0 8px 0 0; vertical-align: -2px; cursor: pointer; }
+li.done { color: var(--muted); }
+.ticks { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.meter { width: 140px; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--gold); }
+.linkbtn { font: inherit; font-size: 13.5px; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.linkbtn[hidden] { display: none; }
+.calc { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+select { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 100%; width: 460px; }
+fieldset { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 12px 16px 14px; }
+legend { font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); padding: 0 6px; }
+.boxes { display: flex; flex-direction: column; gap: 9px; }
+.boxes label { display: grid; grid-template-columns: 24px minmax(0, 1fr); font-size: 14.5px; cursor: pointer; }
+.result { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 20px; align-items: center; border: 1px solid var(--gold); border-left-width: 4px; border-radius: 0 10px 10px 0; background: var(--surface); padding: 14px 18px; }
+.result.ok { background: var(--accent-soft); }
+.result .num { font-family: var(--mark); font-size: 46px; line-height: 1; color: var(--accent); min-width: 84px; text-align: center; }
+.result .num.small { font-size: 20px; max-width: 84px; }
+.result b { display: block; font-size: 16.5px; }
+.result span { display: block; font-size: 14.5px; color: var(--muted); }
+.quiz { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.q h3 { font-size: 15.5px; }
+.opts { display: flex; flex-direction: column; gap: 7px; }
+.opts button { font: inherit; font-size: 14.5px; text-align: left; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.opts button:hover:not(:disabled) { border-color: var(--gold); }
+.opts button:disabled { cursor: default; opacity: 0.75; }
+.opts button.right { border-color: var(--good); border-width: 2px; opacity: 1; font-weight: 500; }
+.opts button.wrong { border-color: var(--bad); border-width: 2px; opacity: 1; }
+.q .why { font-size: 14px; color: var(--muted); }
+.q .why b { color: var(--good); }
+.q .why b.no { color: var(--bad); }
+.lab { font-size: 14px; font-weight: 500; }
+.fills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 16px; }
+.fills .field[hidden] { display: none; }
+.field input { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: 100%; }
+.msgcard { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.subject { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.subject[hidden] { display: none; }
+.subject .text { flex: 1 1 260px; min-width: 0; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msgbody { padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.55; min-height: 120px; }
+.msgbody:focus-visible, .subject .text:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ph { background: var(--accent-soft); border-bottom: 2px solid var(--gold); border-radius: 3px; padding: 0 2px; }
+.ph.filled { background: transparent; border-bottom-color: transparent; padding: 0; }
+.msgfoot { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--bg); }
+.btn { font: inherit; font-size: 14px; font-weight: 500; padding: 7px 14px; border: 1px solid var(--gold); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.callout { border-left: 3px solid var(--gold); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; }
+.callout p + p { margin-top: 6px; }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+thead th { border-top: 0; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+
+/* roles */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button {
+  font: inherit; font-size: 14px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.chips button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.role {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) 112px;
+  gap: 6px 18px;
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  align-items: baseline;
+}
+.role:first-child { border-top: 0; }
+.role .name { font-weight: 600; }
+.role .cat { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+.role .must { font-size: 14px; color: var(--muted); }
+.role .must b { color: var(--ink); font-weight: 500; }
+.role .links { display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; font-weight: 500; white-space: nowrap; }
+.pri { display: inline-block; margin-left: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--gold); border-radius: 4px; padding: 0 6px; vertical-align: 1px; }
+footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+@media (max-width: 860px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 16px 16px 48px; }
+  nav.side { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px; }
+  nav.side .brand { width: 100%; margin-bottom: 8px; }
+  nav.side a { border-left: 0; border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; }
+  h1 { font-size: 32px; }
+  .path { grid-template-columns: minmax(0, 1fr); }
+  .role { grid-template-columns: minmax(0, 1fr); }
+  .role .links { flex-direction: row; flex-wrap: wrap; gap: 4px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<nav class="side" aria-label="Sections">
+  <div class="brand"><img src="infinity-logo.png" alt="Infinity" width="1447" height="525"><span class="motto">SALVE ME FONS VERITATIS</span><span class="hub">Hiring hub</span></div>
+  <a href="#start">Start here</a>
+  <a href="#path">How a candidate moves</a>
+  <a href="#guides">Step guides</a>
+  <a href="#messages">Copy-ready messages</a>
+  <a href="#score">Score a candidate</a>
+  <a href="#stages">Pipeline stages</a>
+  <a href="#daily">Daily check and escalation</a>
+  <a href="#mistakes">Common mistakes</a>
+  <a href="#check">Check yourself</a>
+  <a href="#glossary">Glossary</a>
+  <a href="#approved">Approved institutions</a>
+  <a href="#roles">Roles</a>
+  <a href="#tabs">Sheets, tab by tab</a>
+  <a href="#library">File library</a>
+</nav>
+
+<main>
+
+<section id="start">
+  <h1>How hiring runs at Infinity</h1>
+  <p class="lede">One page for anyone new to the hiring process: the path a candidate takes, what to do at each step, and a working link to every doc, sheet and folder you will need.</p>
+
+  <p class="updated"><b>Updated December 11, 2026.</b> New: copy-ready messages for every role. Also here: pick your situation to get the right steps, tick steps off as you work, score a candidate against any role, and test yourself on the rules.</p>
+
+  <div class="search">
+    <label for="q">Find a doc, sheet tab, folder or role</label>
+    <input id="q" type="search" placeholder="Try: trial, approved, GTM, offer letter, NeurIPS. Press / to jump here" autocomplete="off">
+    <p class="note" id="count" hidden></p>
+    <div class="rows" id="results" hidden></div>
+  </div>
+
+  <h3>What are you handling?</h3>
+  <div class="chips picks">
+    <a class="pick" href="#guide-inbound">Someone applied</a>
+    <a class="pick" href="#guide-third">A recruiter sent someone</a>
+    <a class="pick" href="#guide-outreach">We are reaching out</a>
+    <a class="pick" href="#guide-trial">Starting a work trial</a>
+    <a class="pick" href="#guide-asks">A candidate asked a question</a>
+    <a class="pick" href="#messages">Write to a candidate</a>
+    <a class="pick" href="#score">Score a candidate</a>
+    <a class="pick" href="#approved">Check a school or company</a>
+    <a class="pick" href="#check">Test yourself</a>
+  </div>
+
+  <h3>Open these first</h3>
+  <div class="cards">
+    <a class="card" data-k="report"><b>Hiring Report</b><span>The live record of applicants, agency candidates and pipeline stages.</span></a>
+    <a class="card" data-k="campaign"><b>Hiring Campaign sheet</b><span>Roles, inbound scoring, third parties and every sourcing database.</span></a>
+    <a class="card" data-k="folder"><b>Hiring Campaign folder</b><span>The Drive folder that holds every hiring file.</span></a>
+    <a class="card" data-k="index"><b>Hiring Campaign Index</b><span>A list of every file in the folder, with what each one holds.</span></a>
+  </div>
+  <p class="note">Links open in Google Drive and follow each file's own sharing. If a link asks you to request access, sign in with your Infinity account first.</p>
+</section>
+
+<section id="path">
+  <h2>How a candidate moves</h2>
+  <p>The operations team sources, screens, logs and schedules candidates. The CEO makes the fit decision, takes the first call and makes offers.</p>
+  <ol class="path">
+    <li><b>Logged</b>Careers inbox and website form applicants go on <a data-k="campaign:2114701253">Inbound</a>, third party submissions on <a data-k="campaign:1091254607">Third Party Candidates</a>, LinkedIn applicants on <a data-k="report:100890182">LinkedIn Candidates</a>.</li>
+    <li><b>Screened</b>Checked against <a data-k="report:1706169574">Approved Institutions</a> and scored 0 to 10 against the role's <a data-k="bar">Hiring Bar</a>. The bar is 7.</li>
+    <li><b>First call</b>The CEO chooses whom to meet. The first step is a 15-minute call, with a <a data-k="campaign:1022811415">background brief</a> prepared beforehand.</li>
+    <li><b>Work trial</b>A paid trial on a real task from <a data-k="trial">Trial Tasks</a>, about 3 days for engineering and research roles, with a contract, accounts and a short presentation at the end.</li>
+    <li><b>Offer</b>Made only if the trial succeeds. Every stage is tracked on <a data-k="report:0">In Progress</a>.</li>
+  </ol>
+  <div class="callout">
+    <p>We hire for people more than for roles. If someone is not a fit for the role they applied to, check them against the other open roles before closing them out.</p>
+  </div>
+</section>
+
+<section id="guides">
+  <h2>Step guides</h2>
+  <p>Pick what you are handling. Each guide is a short version of the process doc it links to, and the doc is the one to follow when the two differ. Tick steps off as you go; ticks are kept in this browser only.</p>
+  <div class="chips" id="guidetabs" role="group" aria-label="Choose a situation"></div>
+
+  <div class="guide" id="guide-inbound">
+    <h3>When someone applies to us</h3>
+    <p class="src">Full doc: <a data-k="inbound">Inbound Applicant Processing</a>. Inbox: careers@infinity.inc</p>
+    <ol>
+      <li>Check every channel each day: LinkedIn job posts, the careers form, emails to careers@infinity.inc and recruiting agencies.</li>
+      <li>Set aside anything that is not an application.</li>
+      <li>Search every tab of the <a data-k="report">Hiring Report</a> by name and email. If the person is already there, update their row instead of adding a new one. LinkedIn gives a reposted job a new job ID, so use the <a data-k="report:199026523">Repost Tracker</a> to spot people who applied to both posts.</li>
+      <li>Add new applicants to the right tab: <a data-k="report:100890182">LinkedIn Candidates</a>, <a data-k="report:1085079458">Careers Application</a> or <a data-k="report:923549291">Agency Candidates</a>. Careers inbox applicants also go on <a data-k="campaign:2114701253">Inbound</a> in the Hiring Campaign, where they are scored.</li>
+      <li>Screen them. The Approved column fills itself in: it shows approved only when the person attended or worked at a name on the Approved Institutions tab. Write what they say about work authorization in Visa Status.</li>
+      <li>Send the acknowledgement from careers@infinity.inc to every new applicant, general interest included. Copy the one already in the Sent folder, then set Status to "Application Acknowledgment Sent".</li>
+      <li>Approved candidates go to the fit decision. For each one chosen, send the 15-minute Calendly and add them to <a data-k="report:0">In Progress</a> with Hiring Stage "First Call Scheduled".</li>
+      <li>After each call, update Hiring Stage, Next Step and Status Notes in In Progress.</li>
+    </ol>
+  </div>
+
+  <div class="guide" id="guide-outreach">
+    <h3>When we reach out first</h3>
+    <p class="src">Full doc: <a data-k="outreach">Outreach Processes per Role and Source</a></p>
+    <ol>
+      <li>Open the role in the <a data-k="campaign:610069861">Roles tab</a> and read its job description.</li>
+      <li>Pick the sources for that role. The Roles table below shows where to start. Graduates come first, from <a data-k="mapping">University Sourcing Hiring Role Mapping</a>.</li>
+      <li>Shortlist the people who match the job description.</li>
+      <li>Remove anyone already in the Hiring Report, anyone with a Status in the tracking sheet, and anyone in <a data-k="campaign:0">Daily Checkins</a>, who are already in talks with us. Staff at design partners need approval first.</li>
+      <li>Paste the shortlist into the matching tab of <a data-k="tracking">Hiring Outreach Status Tracking</a>.</li>
+      <li>Send the shortlist link for the first filter before a role's first batch goes out.</li>
+      <li>Use email when we have a confirmed address. Otherwise send the LinkedIn connection request, then the LinkedIn message once they accept. LinkedIn messages are sent by hand, never with an automation tool.</li>
+      <li>Copy the message for the role from the Roles tab (columns D, E and F) or from <a data-k="templates">Message Templates</a>. Fill in every placeholder. You can add one line about the person's own work. Do not rewrite the rest.</li>
+      <li>Send it, mark the Status as Emailed and fill in the Outreach Date.</li>
+      <li>Answer replies the same day. Anyone interested gets the 15-minute Calendly and a row in In Progress.</li>
+    </ol>
+  </div>
+
+  <div class="guide" id="guide-third">
+    <h3>When a recruiter or agency sends someone</h3>
+    <p class="src">Full doc: <a data-k="bar">Infinity Hiring Bar</a>. Tabs: <a data-k="campaign:1683594967">Third Parties</a>, <a data-k="campaign:1091254607">Third Party Candidates</a>, <a data-k="report:923549291">Agency Candidates</a></p>
+    <div class="grid2">
+      <div class="check">
+        <h4>Ask the agency for</h4>
+        <ul>
+          <li>Full name and LinkedIn profile</li>
+          <li>Resume with employer names and dates</li>
+          <li>Location and work authorization</li>
+          <li>Compensation expectation</li>
+          <li>Whether they are actively looking, and their earliest start date</li>
+          <li>The role, how many must-haves and preferred qualifications they meet, and the score the agency thinks they reach</li>
+        </ul>
+      </div>
+      <div class="check">
+        <h4>Check before going further</h4>
+        <ul>
+          <li>Read the agency's terms in the Agencies section first. Some terms take effect as soon as we interview the person.</li>
+          <li>The identity is real and checkable. We do not review profiles with the name withheld.</li>
+          <li>The person is not already in the Hiring Report from an earlier application.</li>
+          <li>They have a degree from, or a full-time role at, an <a href="#approved">approved institution</a>.</li>
+        </ul>
+      </div>
+      <div class="check">
+        <h4>Log on Agency Candidates</h4>
+        <ul>
+          <li>Agency / Source, Name, Email, Phone and the date Submitted</li>
+          <li>Current Company, Past Companies, School, Founder?</li>
+          <li>Key Skills, Location, Comp Expectation, Visa Status</li>
+          <li>Resume and Suggested Role</li>
+          <li>Stage starts at Pending. The other stages are Interview, Stalled and Work trial.</li>
+        </ul>
+      </div>
+      <div class="check">
+        <h4>Then</h4>
+        <ul>
+          <li>Add them to Third Party Candidates and score them against the role's Hiring Bar tab.</li>
+          <li>Candidates at 7 or higher go forward to a first call.</li>
+          <li>Tell the agency to expect a paid work trial before any offer. A work trial is not a hire.</li>
+          <li>Candidate introductions come in at careers@infinity.inc.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide" id="guide-trial">
+    <h3>When someone moves to a work trial</h3>
+    <p class="src">Full doc: <a data-k="trial">Trial Tasks</a>. Access checklist: <a data-k="access">Work Trial Access System</a></p>
+    <ol>
+      <li>Send the Applicant Reply for their role (Roles tab, column G) with their trial brief from Trial Tasks.</li>
+      <li>Once they confirm, the operations team sends the work trial contract, which includes IP terms, through DocuSign.</li>
+      <li>Set up their access with the Work Trial Access System: an Infinity email, Slack and a repo for the work.</li>
+      <li>Set Hiring Stage to Work Trial and put the trial dates in Status Notes.</li>
+      <li>The trial ends with a presentation to the team of about 15 minutes.</li>
+      <li>Record the result and remove their access through the same system.</li>
+    </ol>
+    <p>Engineering and research trials last about 3 days and can run longer or shorter depending on results. The candidate picks the dates. For other roles the length is agreed with the candidate. Only public material goes to a candidate. If the trial succeeds, the candidate moves to an offer. By default, a candidate is not hired.</p>
+  </div>
+
+  <div class="guide" id="guide-asks">
+    <h3>When a candidate asks</h3>
+    <ul>
+      <li>About the role: answer from the job description and infinity.inc.</li>
+      <li>About visas: we sponsor visas, H-1B included.</li>
+      <li>About remote work: exceptional candidates can work fully remote.</li>
+      <li>About pay or equity: this goes to escalation.</li>
+      <li>About a different role: read that role's job description and carry on as if you had written to them about it.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="messages">
+  <h2>Copy-ready messages</h2>
+  <p>Pick the role and the message, fill in the details, type over anything still highlighted, then copy. The wording is the template from the <a data-k="campaign:610069861">Roles tab</a>, so change only the highlighted parts.</p>
+  <div class="calc">
+    <div class="grid2">
+      <div class="field">
+        <label for="msg-role">Role</label>
+        <select id="msg-role"></select>
+      </div>
+      <div class="field">
+        <span class="lab" id="msg-type-l">Message</span>
+        <div class="chips" id="msg-types" role="group" aria-labelledby="msg-type-l"></div>
+      </div>
+    </div>
+    <fieldset><legend>Fill in</legend>
+      <div class="fills">
+        <div class="field" data-f="first"><label for="f-first">Their first name</label><input id="f-first" type="text" autocomplete="off"></div>
+        <div class="field" data-f="sender"><label for="f-sender">Your name</label><input id="f-sender" type="text" autocomplete="off"></div>
+        <div class="field" data-f="title"><label for="f-title">Your title</label><input id="f-title" type="text" autocomplete="off"></div>
+        <div class="field" data-f="jd"><label for="f-jd">Job description link</label><input id="f-jd" type="text" autocomplete="off"></div>
+        <div class="field" data-f="sched"><label for="f-sched">Scheduling link</label><input id="f-sched" type="text" autocomplete="off" placeholder="Paste the 15-minute Calendly"></div>
+        <div class="field" data-f="trial"><label for="f-trial">Trial brief link</label><input id="f-trial" type="text" autocomplete="off"></div>
+      </div>
+      <p class="note" style="margin-top:10px">Your name, title and scheduling link are remembered in this browser. Nothing is sent anywhere.</p>
+    </fieldset>
+    <div class="msgcard">
+      <div class="subject" id="msg-subject-row">
+        <span class="lab">Subject</span>
+        <span class="text" id="msg-subject" role="textbox" aria-label="Subject line"></span>
+        <button type="button" class="btn" id="copy-subject">Copy subject</button>
+      </div>
+      <div class="msgbody" id="msg-body" role="textbox" aria-multiline="true" aria-label="Message text">Loading the templates.</div>
+      <div class="msgfoot">
+        <button type="button" class="btn primary" id="copy-body">Copy message</button>
+        <span class="note" id="msg-left"></span>
+        <span class="note" id="msg-copied" aria-live="polite"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="score">
+  <h2>Score a candidate</h2>
+  <p>Pick the role and tick what the resume and profile show. The score follows the rule in the <a data-k="bar">Infinity Hiring Bar</a>. Nothing you tick here is saved or sent anywhere.</p>
+  <div class="calc">
+    <div class="field">
+      <label for="calc-role">Role</label>
+      <select id="calc-role"></select>
+    </div>
+    <p class="note" id="calc-job"></p>
+    <div class="grid2">
+      <fieldset><legend id="calc-must-h">Must-have qualifications</legend><div class="boxes" id="calc-must"></div></fieldset>
+      <fieldset><legend id="calc-pref-h">Preferred qualifications</legend><div class="boxes" id="calc-pref"></div></fieldset>
+    </div>
+    <fieldset><legend>Standing rules</legend>
+      <div class="boxes">
+        <label for="calc-inst"><input type="checkbox" id="calc-inst"><span>A degree from, or a full-time role at, an <a href="#approved">approved institution</a></span></label>
+        <label for="calc-id"><input type="checkbox" id="calc-id"><span>A real, checkable identity: full name and a LinkedIn or public profile</span></label>
+      </div>
+    </fieldset>
+    <div class="result" id="calc-result" aria-live="polite">
+      <div class="num" id="calc-num">?</div>
+      <div><b id="calc-head"></b><span id="calc-body"></span><span id="calc-counts"></span></div>
+    </div>
+    <div><button type="button" class="linkbtn" id="calc-clear">Clear boxes</button></div>
+  </div>
+  <h3>The rule behind the score</h3>
+  <p>Each role has 3 or 4 must-have qualifications and a longer list of preferred ones, all taken from the job description. We want to meet anyone at 7 or higher, as long as the standing rules are met.</p>
+  <div class="tablewrap">
+      <table>
+        <thead><tr><th>Score</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td class="num">10</td><td>Every must-have and every preferred qualification.</td></tr>
+          <tr><td class="num">9</td><td>Every must-have and at least half of the preferred.</td></tr>
+          <tr><td class="num">8</td><td>Every must-have and at least one preferred, but fewer than half.</td></tr>
+          <tr><td class="num">7, our bar</td><td>Every must-have and none of the preferred, or all but one must-have plus at least half of the preferred.</td></tr>
+          <tr><td class="num">5 or 6</td><td>All but one must-have, with fewer than half of the preferred.</td></tr>
+          <tr><td class="num">4 or below</td><td>Two or more must-haves missing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+</section>
+
+<section id="stages">
+  <h2>Pipeline stages</h2>
+  <p>These are the Hiring Stage values on the <a data-k="report:0">In Progress</a> tab of the Hiring Report.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Hiring Stage</th><th>Meaning</th><th>Next step</th></tr></thead>
+      <tbody>
+        <tr><td><b>First Call Scheduled</b></td><td>15 minute intro call is booked</td><td>Check and add the transcript to the Transcripts folder</td></tr>
+        <tr><td><b>First Call Complete</b></td><td>Intro call has happened</td><td>Decide on a second call, a work trial or rejection</td></tr>
+        <tr><td><b>Second Call</b></td><td>A 30 minute second call is booked or done</td><td>Decide on a work trial or rejection</td></tr>
+        <tr><td><b>Work Trial</b></td><td>Doing a paid work trial</td><td>Trial presentation, then the result</td></tr>
+        <tr><td><b>Negotiation</b></td><td>Terms are being discussed</td><td>The offer follows escalation</td></tr>
+        <tr><td><b>Hired</b></td><td>Has accepted</td><td>Onboarding</td></tr>
+        <tr><td><b>Stalled/Awaiting Decision</b></td><td>A decision is pending, on our side or theirs</td><td>Follow up in the daily check</td></tr>
+        <tr><td><b>Waiting/TBH</b></td><td>To be hired; waiting for them to confirm</td><td>Follow up until they confirm</td></tr>
+        <tr><td><b>Non-responsive</b></td><td>Has stopped replying</td><td>Follow up in the daily check</td></tr>
+        <tr><td><b>Consultant</b></td><td>Works with us as a consultant rather than an employee</td><td>As agreed with them</td></tr>
+        <tr><td><b>Rejected</b></td><td>Not going forward</td><td>None</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="daily">
+  <h2>Daily check and escalation</h2>
+  <div class="grid2">
+    <div class="guide" id="dailycheck">
+      <h3>Five questions, every day</h3>
+      <p class="src">From the <a data-k="report:789253034">SOP tab</a> of the Hiring Report</p>
+      <ol>
+        <li>Are there any new prospective hires or interviews?</li>
+        <li>Have we checked all inbound channels?</li>
+        <li>For everyone in the first call who was interviewed yesterday, are they moving on to the second call or work trial?</li>
+        <li>For everyone on trial, have they succeeded or failed?</li>
+        <li>Have we followed up with everyone who we're still waiting for?</li>
+      </ol>
+    </div>
+    <div class="guide">
+      <h3>What goes to the CEO</h3>
+      <ul>
+        <li>The fit decision on Approved candidates</li>
+        <li>The first filter of each role's outreach shortlist</li>
+        <li>Offers and compensation</li>
+        <li>Borderline work trial decisions</li>
+        <li>Any outreach to staff at a design partner</li>
+      </ul>
+      <p>Keep escalation requests concise and asynchronous whenever possible. One clear sentence is sufficient.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mistakes">
+  <h2>Common mistakes</h2>
+  <p>Each of these comes from a rule in the process docs.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Easy to do</th><th>Do this instead</th></tr></thead>
+      <tbody>
+        <tr><td>Adding a second row for someone who is already in the Hiring Report</td><td>Search every tab by name and email first. If they are there, update their row.</td></tr>
+        <tr><td>Counting a repeat applicant as two people after a job is reposted</td><td>LinkedIn gives a reposted job a new job ID. The <a data-k="report:199026523">Repost Tracker</a> pairs each repost with the original.</td></tr>
+        <tr><td>Searching the web for a profile the applicant already sent</td><td>Applicants often paste their LinkedIn or GitHub into the message. Read all of it first.</td></tr>
+        <tr><td>Typing into the Approved column</td><td>Leave it. It fills itself in from the Approved Institutions tab.</td></tr>
+        <tr><td>Treating an internship, a visiting stay or a certificate as approved</td><td>Only a degree or a full-time role counts. The rule is the same for founders.</td></tr>
+        <tr><td>Phone numbers turning into errors in the sheet</td><td>Enter phone numbers as text so Sheets does not read them as a formula.</td></tr>
+        <tr><td>Skipping the acknowledgement for a general interest message</td><td>Every new applicant gets the acknowledgement from careers@infinity.inc, general interest included.</td></tr>
+        <tr><td>Reaching out to someone who is already in talks with us</td><td>Remove anyone in the Hiring Report, the tracking sheet or <a data-k="campaign:0">Daily Checkins</a> from the shortlist.</td></tr>
+        <tr><td>Writing to the same person twice about the same role</td><td>Note "not now" or "not interested" in the tracking sheet and do not write again about that role.</td></tr>
+        <tr><td>Rewriting the outreach message</td><td>Fill in every placeholder and add one line about the person's own work. Leave the rest as written.</td></tr>
+        <tr><td>Sending LinkedIn messages with an automation tool</td><td>LinkedIn messages are sent by hand.</td></tr>
+        <tr><td>Sending a candidate the wrong scheduling link</td><td>Use the 15-minute Calendly for candidates, not the other Calendly links.</td></tr>
+        <tr><td>Interviewing an agency candidate before reading the agency's terms</td><td>Read the terms in the Agencies section of <a data-k="report:923549291">Agency Candidates</a> first.</td></tr>
+        <tr><td>Sharing internal material with a trial candidate</td><td>Only public material goes to a candidate: the trial text, the public pages it links, and open-source code and models.</td></tr>
+        <tr><td>Leaving accounts open after a trial ends</td><td>Record the result and remove their access through the <a data-k="access">Work Trial Access System</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="check">
+  <h2>Check yourself</h2>
+  <p>Ten quick questions on the rules above. Pick an answer to see the rule behind it.</p>
+  <p class="note"><span id="quiz-tally"></span> <button type="button" class="linkbtn" id="quiz-reset" hidden>Start again</button></p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl class="gloss">
+    <div><dt>Approved</dt><dd>The person has a degree from, or held a full-time role at, a name on the Approved Institutions list. The column fills itself in.</dd></div>
+    <div><dt>Hiring Bar</dt><dd>The must-have and preferred qualifications for a role, taken from its job description, with a 0 to 10 score. We want to meet anyone at 7 or higher.</dd></div>
+    <div><dt>Must-have</dt><dd>One of the 3 or 4 core requirements for a role. Meeting all of them scores 7.</dd></div>
+    <div><dt>Preferred</dt><dd>The longer list of qualifications that lift a score from 7 toward 10.</dd></div>
+    <div><dt>Needs info</dt><dd>There is not enough on file to score the person yet. The next step is to ask for a resume.</dd></div>
+    <div><dt>Fit decision</dt><dd>The choice of whom to meet among Approved candidates. It goes to the CEO.</dd></div>
+    <div><dt>First call</dt><dd>A 15 to 30 minute intro call, booked through the 15-minute Calendly.</dd></div>
+    <div><dt>Second call</dt><dd>A 30 minute follow-up call before a work trial or a rejection.</dd></div>
+    <div><dt>Work trial</dt><dd>A paid trial on a real task before any offer, with a contract that includes IP terms and a presentation at the end. A work trial is not a hire.</dd></div>
+    <div><dt>Trial task</dt><dd>The brief a candidate works on during a work trial. There is one per role in Trial Tasks.</dd></div>
+    <div><dt>Applicant Reply</dt><dd>The work trial invite for a role. It is column G of the Roles tab.</dd></div>
+    <div><dt>In Progress</dt><dd>The Hiring Report tab that tracks everyone from the first call to hired or rejected.</dd></div>
+    <div><dt>Hiring Stage</dt><dd>Where a person stands in In Progress, from First Call Scheduled to Hired or Rejected.</dd></div>
+    <div><dt>Waiting/TBH</dt><dd>To be hired. We are waiting for the person to confirm.</dd></div>
+    <div><dt>General interest</dt><dd>An application that names no role. Compare the background with the Roles tab and treat them as an applicant for any role that fits.</dd></div>
+    <div><dt>Repost</dt><dd>A LinkedIn job posted again under a new job ID. Someone who applied to both shows up twice.</dd></div>
+    <div><dt>LinkedIn Rating</dt><dd>LinkedIn's own rating of an applicant: Top Fit, Maybe or Not a Fit. It is kept as data and is separate from our score.</dd></div>
+    <div><dt>Third party</dt><dd>A recruiting agency or other organization that introduces candidates to us.</dd></div>
+    <div><dt>Daily Checkins</dt><dd>The tab of people already in talks with us. They are left out of outreach.</dd></div>
+    <div><dt>Founder's network</dt><dd>People the founder knows and people the team refers. This is the main hiring channel.</dd></div>
+    <div><dt>Design partner</dt><dd>A company we work with as a partner. Outreach to its staff needs approval first.</dd></div>
+    <div><dt>Category 1 to 7</dt><dd>The message templates written for specific sources, such as ML Sys authors or graduates of one school.</dd></div>
+    <div><dt>Source</dt><dd>How a person reached In Progress: LinkedIn, Email, Handshake, "Referral (name)" or "Recruiting Agency (agency name)".</dd></div>
+    <div><dt>Escalation</dt><dd>The short list of decisions that go to the CEO, asked in one clear sentence.</dd></div>
+  </dl>
+</section>
+
+<section id="approved">
+  <h2>Approved institutions</h2>
+  <p>A candidate is Approved when they have a degree from, or held a full-time role at, a school or company on the approved list. Internships, contract work, visiting or exchange stays, certificates and short programmes do not count.</p>
+  <div class="rows" id="approved-links"></div>
+  <p class="note">The list itself is kept in the sheet, not on this page. Search the tab for the school or company name.</p>
+</section>
+
+<section id="roles">
+  <h2>Roles</h2>
+  <p>The 28 roles on the <a data-k="campaign:610069861">Roles tab</a> of the Hiring Campaign. Each row links to the job description, the Hiring Bar tab and the trial task for that role. The same tab holds each role's outreach email, LinkedIn messages and work trial reply.</p>
+  <div class="chips" id="rolechips" role="group" aria-label="Filter roles"></div>
+  <div class="rows" id="rolelist"></div>
+</section>
+
+<section id="tabs">
+  <h2>Sheets, tab by tab</h2>
+  <p>Most of the daily work happens in two sheets. Each link opens the tab itself.</p>
+  <div class="group">
+    <h3>Hiring Report</h3>
+    <div class="rows" id="tabs-report"></div>
+  </div>
+  <div class="group">
+    <h3>Hiring Campaign: working tabs</h3>
+    <div class="rows" id="tabs-work"></div>
+  </div>
+  <div class="group">
+    <h3>Hiring Campaign: sourcing databases</h3>
+    <div class="rows" id="tabs-source"></div>
+  </div>
+</section>
+
+<section id="library">
+  <h2>File library</h2>
+  <p>The main hiring files by area. For every file, including resumes, call transcripts and older versions, open the <a data-k="index">Hiring Campaign Index</a>.</p>
+  <div id="lib" style="display:flex;flex-direction:column;gap:22px"></div>
+</section>
+
+<footer>
+  <span>Content comes from the hiring process docs as they stood on December 11, 2026. When this page and a doc differ, follow the doc.</span>
+  <span>Applications and candidate introductions go to careers@infinity.inc.</span>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function () {
+  var D = 'https://docs.google.com/document/d/';
+  var S = 'https://docs.google.com/spreadsheets/d/';
+  var F = 'https://drive.google.com/drive/folders/';
+  var X = 'https://drive.google.com/file/d/';
+  var REPORT = '1iL0Z4gJn_7Zv1e7nTpc-3ryNASMLxaHpeP3OzM1otLg';
+  var CAMPAIGN = '1seRrwp0FDahzb5O8cP-6PEvr7VTe9yBQ4OoSnt7VJek';
+  var BARDOC = D + '149U2Radq1P9mxqo9n6jR4r80Told9hK5VvVbkhvN_Hk/edit';
+  function doc(id) { return D + id + '/edit'; }
+  function sheet(id, gid) { return S + id + '/edit' + (gid === undefined ? '' : '?gid=' + gid + '#gid=' + gid); }
+  function fold(id) { return F + id; }
+  function file(id) { return X + id + '/view'; }
+  function bar(tab) { return BARDOC + '?tab=t.' + tab; }
+  function trial(h) { return D + '1Lkfohve1meruEy9R_leb94PLRD2Hhsxe9Ner_fwETuE/edit?tab=t.0#heading=h.' + h; }
+
+  var KEY = {
+    report: sheet(REPORT),
+    campaign: sheet(CAMPAIGN),
+    folder: fold('1mqhIb7_gkOgGBYHHrWuqlXTF37tur5jh'),
+    index: sheet('14959Bg4oR8c34pmFtJalulDdPkuDZfBdRi_GxkQvDvw'),
+    inbound: doc('1XZJVrkyRBYb89gGm_XPFVLFkCuanEA7cR1usC6q5iDk'),
+    outreach: doc('1W8eQCPydyLDMazN-Pk1qMlsFFdKVp5JQrHqdWt-6_6o'),
+    trial: doc('1Lkfohve1meruEy9R_leb94PLRD2Hhsxe9Ner_fwETuE'),
+    bar: BARDOC,
+    mapping: sheet('1KKpL5yrVA8BcBpuI10yLuNjtaV02NiqhObfXW7Qfi4k'),
+    tracking: sheet('1JqpT3zs1VfI9dmWmoxOJEvQ0frnqe5JQcdCuNUipLXM'),
+    templates: doc('12UVXQHyx1T2_9TjAc9997qEkdPdp6Qh-Y0x2oFsL6AM'),
+    access: sheet('1frDRUpGOWgmq4Lkagc6HI-I0sX18V3gq2yBNVHV8EV8')
+  };
+  function resolve(k) {
+    var m = k.match(/^(report|campaign):(\d+)$/);
+    if (m) return sheet(m[1] === 'report' ? REPORT : CAMPAIGN, m[2]);
+    return KEY[k];
+  }
+
+  // ---- roles: [name, category, priority, must-haves at a glance, start sourcing with, JD url, Hiring Bar tab, Trial Tasks heading]
+  var ROLES = [
+    ['CFO', 'Executive', 1, 'Closed large debt financings; existing lender network; board and investor relations', "Founder's network, including investor introductions", doc('12ShVD4UoaIdZ1Wy4gvHlIg3q_YjeeEqxJ9Rw5V7teGM'), 'pq8q543tdq74', '96unfz8xaslz'],
+    ['CTO', 'Executive', 0, 'Led an engineering team; own kernel or inference speedups; judgment about people', "Founder's network", doc('1rl3iNxPY0-ctr1dhGoPZBMs3jjicXsqjeoTIXJ9LgIM'), 'y7of32xbuep9', 'v3o4awutfexw'],
+    ['Chief Strategy Officer', 'Executive', 0, 'AI cost structure depth; built a market model; owned senior decisions; follows inference software', "Founder's network", doc('1qY4vrr3s6xmOHTm1qCK5e5wjwjfHqMeq4nZKQacwPAo'), 'r1cz6y1fucms', 'zbha27b1gvza'],
+    ['Cybersecurity', 'Executive', 0, 'Led a security program; hands-on cloud and identity; AI agent security', 'Universities', doc('1zitdyW-CUSLkjaanV_Nx80NKAZCMnLeJXfcCw0jsfLY'), 'aopdcfmt511s', 'hdpd2ig8dv3p'],
+    ['Fractional / Contract Cybersecurity Engineer', 'Engineering & Research', 0, 'Hands-on cloud and identity; reviews code and architecture; AI agent security', '', '', '8q32xmfzy7cc', ''],
+    ['GTM', 'GTM & Growth', 1, 'Led and closed deals; six-figure agreements; technical depth with engineers', 'Universities, especially business school graduates', doc('1DVJQFkj8ITCanaGul88kToRV0tCFYMTFjsFwx0Ia3Uc'), '2he082rtib09', 'cc614k877mif'],
+    ['Social Media Writer', 'GTM & Growth', 1, 'Explains papers and benchmarks; published deep-tech writing; research-lab writing bar', 'Universities', doc('1SxGqwKM0fbwZhWqDKbTWC_MfvkxyrzZxQzawOfzgnAM'), '8r4lbppuervv', 'bvrluvqzorkf'],
+    ['Chief of Staff', 'Operations', 0, 'Brings order to scattered work; trusted company voice; runs meetings, writes clearly', "Founder's network", doc('15YRoVDopslv_Q9B2fp3Kc26k_8B8koL007kH74YmJfs'), '5ubbhg3dofih', '38xwano3n50t'],
+    ['Frontier Physics Chief of Staff', 'Operations', 0, 'Physics background; writing samples; end-to-end ownership; senior academic calls', 'Frontier Physics 2026 graduates list and its Outreach Plan', doc('1VOVWazG7dF4EeOMI0eiuBmn3LGXqAcCkHtS9P6mdqww'), 'iod1kzkmz8tw', 'hlb3r6sij29s'],
+    ['Project Manager', 'Operations', 1, 'Program management in tech; external milestones delivered; owned a release end to end; fluent in AI performance terms', 'Universities', doc('1BCFQV_RU4xqbUrHPqSkPQVdS_PjN3snzCcsbUjRQY14'), 'lbu3cdg5z5dm', '2cp76ur01wdz'],
+    ['Hardware Access', 'Operations', 0, 'BD instincts; persuasive partnership writing; followable SOPs', 'Universities', doc('1ngCsqtGvKTMLJoDDeCedgDubfbpxspG2S8ktoTpqMdk'), 'quowhnk73gsc', 'yhal23v94jry'],
+    ['Talent Partner', 'Talent', 0, 'Outreach background; alumni and research network; relationship building', 'Universities: people with go-to-market or business development experience', doc('1nOR0YDzvQVWRYOgukC5UEKMjOHKMIQEQ_eFQ1FsS7cs'), 'evgr0be3pxbh', 'lzzxdqbpzur2'],
+    ['Talent Acquisition', 'Talent', 0, 'Cold outbound that works; strong call presence; care for candidates', 'Universities', doc('10wvcpvnago4RNqAkgAwZICPtyemKssjTw8qIBPXgogo'), 'pc12jvwhwgcs', 'cpr1kiy8k0me'],
+    ['Research Paper Writer', 'Engineering & Research', 1, 'Published research; checks code and numbers; precise expert writing; peer-review experience', 'Universities and Google Scholar Data', doc('10VYkZF6avFyXeNBzL4fHcIbPGKAS9u-5Bz_H2QgB6_Q'), '1g1n6anamve', 'b8tx9vbbjzth'],
+    ['Research Scientist', 'Engineering & Research', 1, 'Research including reproduction; built with coding agents; adversarial verification; defensible eval design', 'HitList, ML Sys, NeurIPS authors', doc('1-MAtFi-Lf5ab4-jgtc9JFwCWcAZsVHiaMHjs-ze3dt0'), 'kgwhn7jq0r5x', 'w9ocitbvjpe9'],
+    ['Researcher - Hardware Enablement Agent', 'Engineering & Research', 0, 'Low-level systems in two areas; test-first against a reference; Python and a systems language', 'Kernel Github DB, ML Sys', doc('1Zc6HveVlaQ4IAA1Q_dgiKxNKJ4HiFKTc5jTxfS_eGxM'), 'rt4l6e9mup1', 'x1yz6gcwu7te'],
+    ['Researcher - Global Inference Library Engineer', 'Engineering & Research', 0, 'Inference internals; GPU kernels; built with coding agents; Python and a systems language', 'Kernel Github DB, ML Sys', doc('1VB4veb5CKvI1glYbZgI-RXcqqDGIM1fBGrAAZRjM9eY'), 'zqekbd1upb6', 'q3xr5j658bqe'],
+    ['Researcher - Debugger Generation Agent Engineer', 'Engineering & Research', 0, 'Debugger depth; program state on hardware; Python and a systems language', 'Kernel Github DB, ML Sys', doc('1-hGd-JxxhUoeUF91AszymLJNYaHp8w0DTX3SoRRJnX4'), 'ar7f58b36rrp', 'wz3a3unaiqlq'],
+    ['Researcher - AI-Optimized Inference', 'Engineering & Research', 0, 'Sped up kernels or serving; inference internals; Python, systems and kernels', 'ML Sys, Kernel Github DB', doc('1giq_psY9a4lAwcZFUEXkha-_2AzPnhoAkF25wFkRii0'), 'barke9pzaqk6', 'jajog47hgvrm'],
+    ['Researcher - Chip Simulation Engineer', 'Engineering & Research', 0, 'Built a simulator; computer-architecture intuition; Python and a systems language; test-first', 'ML Sys, Kernel Github DB', doc('117wjv2BAAYF5G_w7ed3NuW1sxM38FJcNAlcC1MoEmA8'), 'qruz2onccqoh', 'ruaeerv1959'],
+    ['Researcher - Chip Performance Profiling Engineer', 'Engineering & Research', 0, 'Trustworthy performance analysis; counters, tracing, instrumentation; built tools with thin docs; Python and a systems language', 'Kernel Github DB, ML Sys', doc('1Pbh6cJFq5Swfmw-NkhG1pax_2_InoCiZBoQb3CFMnIk'), 'wha7gfll7oc6', '9o2z75kpkz79'],
+    ['Rubric Quality Researcher - Research Replication', 'Engineering & Research', 0, 'ML research and hands-on LLM work; strong Python, owned a pipeline; decomposes papers broadly', 'NeurIPS authors, Google Scholar Data', doc('1WMZgcM8KMDEvronbDv3j4zKRsb1B1eKgIVpPGp8fSyg'), 'c6yevcot78td', 'xtbfwp41wll8'],
+    ['Training Engineer - Research Replication', 'Engineering & Research', 0, 'Built agent scaffolds; RL or fine-tuning; systems fluency', 'NeurIPS authors, ML Sys', doc('1hNiDgQ_kBVk5MD3i3s3yGz-TRbaAIeCxzgS5mjwwpRA'), 'lo42bh2c1i8m', '3geblzhqk94h'],
+    ['Ignition Implementation', 'Engineering & Research', 0, 'Senior systems or compiler; C/C++, Python, debugging; accelerator programming stack; codegen and repair automation', 'Kernel Github DB, ML Sys', doc('1R8ZKbIp_iBnOKxACNL-AvRpn00W9JYE4MHz8YigS57U'), 'h3do611o2r4', 'niw56ql1ttz'],
+    ['Researcher - Binary Generation (AI Compiler)', 'Engineering & Research', 0, 'ML training past the API; compiler and codegen; byte-level comfort; Python and a systems language', 'Kernel Github DB, ML Sys', doc('1vQk160Jr9ouFMneO33aiNxiaEXTvW_X4BArlreyFqbo'), 'i2e4b5huzz2t', 'fk6qk6yl7e51'],
+    ['Researcher - Decompilation (Inverse Compiler)', 'Engineering & Research', 0, 'ML training past the API; reverse-engineering depth; Python and a systems language', 'Kernel Github DB, ML Sys', doc('1brR9pKkE_I8VrKuveowJ89awuwZAGZI7FKzP_wq_rt0'), 'p8dc141rzvy2', 'etjdl8um14o5'],
+    ['Researcher - Performance Optimization Agent', 'Engineering & Research', 0, 'Made real code faster; depth in two or more slowness areas; model and harness catch bad changes; Python and a systems language', 'Kernel Github DB, ML Sys', doc('1_gbNu0g9yFa4xgN40W4ZUYI2nv13PBYq3dPtyiKflZE'), 'bkx9yr7mb2jw', 'fv6bomxktm1i'],
+    ['Researcher - Global Inference Library (Infy)', 'Engineering & Research', 0, 'Inference internals; profiles first, reads rooflines; Python and a systems language; correctness harnesses', 'Kernel Github DB, ML Sys', doc('1QWpJ0rChq3sViapt3_JQB9MjBiDBPPnJHe2R8FJQMfI'), 'drqqgptke5e2', 'dmd95o7bnbpj']
+  ];
+
+  // ---- sheet tabs: [name, url, what]
+  var TABS = {
+    'tabs-report': [
+      ['In Progress', sheet(REPORT, 0), 'Everyone past the first invite, with Hiring Stage, Next Step and Status Notes.'],
+      ['LinkedIn Candidates', sheet(REPORT, 100890182), "Applicants to each LinkedIn job post, with LinkedIn's own rating and an Outreach status."],
+      ['Careers Application', sheet(REPORT, 1085079458), 'Careers form entries and applications emailed to the careers inbox.'],
+      ['Agency Candidates', sheet(REPORT, 923549291), "Candidates sent by recruiting agencies, plus an Agencies section with each agency's terms."],
+      ['Approved Institutions', sheet(REPORT, 1706169574), 'The schools and companies that count as approved in the screen.'],
+      ['Repost Tracker', sheet(REPORT, 199026523), 'Pairs each reposted LinkedIn job with the original, to catch repeat applicants.'],
+      ['Roles', sheet(REPORT, 1920180804), 'Role list kept in the report. The Roles tab in the Hiring Campaign has the job description, Hiring Bar and messages for each role.'],
+      ['SOP', sheet(REPORT, 789253034), 'The daily check questions.']
+    ],
+    'tabs-work': [
+      ['Roles', sheet(CAMPAIGN, 610069861), 'All 28 roles with job description, Hiring Bar, outreach email, LinkedIn messages and work trial reply.'],
+      ['Inbound', sheet(CAMPAIGN, 2114701253), 'Careers inbox and website form applicants, scored against the Hiring Bar with a next step.'],
+      ['Third Parties', sheet(CAMPAIGN, 1683594967), 'Recruiting organizations: contact, specialty, fee terms, candidates sent and next step.'],
+      ['Third Party Candidates', sheet(CAMPAIGN, 1091254607), 'Candidates sent by third parties, scored against the Hiring Bar.'],
+      ['Warm Intro', sheet(CAMPAIGN, 37436113), 'Pairs someone we know with a target candidate. Each row is graded strong, moderate or weak.'],
+      ['Shortlist', sheet(CAMPAIGN, 244599061), 'People matched to roles from our own databases.'],
+      ['Candidate Background Check', sheet(CAMPAIGN, 1022811415), 'A background brief for each candidate with a booked call.'],
+      ['Daily Checkins', sheet(CAMPAIGN, 0), 'People already in talks with us. Leave them out of outreach.'],
+      ['The Daily 50', sheet(CAMPAIGN, 1876706107), 'Cold email batches from November 9 to 11, 2026. No longer running.']
+    ],
+    'tabs-source': [
+      ['Universities', sheet(CAMPAIGN, 1358345254), 'Graduates of Stanford, MIT, Harvard, Princeton, UC Berkeley and Caltech, classes of 2024 to 2026. For every role.'],
+      ['Google Scholar Data', sheet(CAMPAIGN, 100883571), 'Graduates with a Google Scholar or similar profile. For Research Paper Writer and Research Scientist.'],
+      ['ML Sys', sheet(CAMPAIGN, 606614494), 'Authors of ML systems papers, with institution and paper. For engineering and research roles.'],
+      ['Kernel Github DB', sheet(CAMPAIGN, 646302550), 'People who have contributed kernel code, with GitHub handle and repos. For engineering and research roles.'],
+      ['Authors of NeurIPS 2026 papers', sheet(CAMPAIGN, 1361943820), 'Authors with current role, organization, research areas and papers.'],
+      ['OpenAI', sheet(CAMPAIGN, 2142626533), 'Staff by title and department. Current Status shows who has left.'],
+      ['Anthropic', sheet(CAMPAIGN, 1908754544), 'Staff by title and department.'],
+      ['NVIDIA', sheet(CAMPAIGN, 2119770466), 'Staff by title, team, seniority and location.'],
+      ['HitList', sheet(CAMPAIGN, 258536255), 'Researchers at DeepMind, OpenAI, Anthropic and NVIDIA. For Research Scientist and CTO.'],
+      ['Eigen AI', sheet(CAMPAIGN, 188169249), 'Engineers from Eigen AI.'],
+      ['Jane Street', sheet(CAMPAIGN, 331859053), 'Jane Street staff.'],
+      ['Thiel Fellows', sheet(CAMPAIGN, 1107514123), 'Fellows by year, location and company.'],
+      ['Thiel Fellow Companies', sheet(CAMPAIGN, 572475284), 'Companies founded by Thiel Fellows.'],
+      ['Blogs & X', sheet(CAMPAIGN, 805051033), "Summaries of people's own blogs and X accounts. Use it for the personal line in a message."],
+      ['Annapurna Labs', sheet(CAMPAIGN, 931322413), 'Partner company staff. Outreach to design partner staff needs approval first.'],
+      ['HP', sheet(CAMPAIGN, 501624994), 'Partner company staff. Outreach to design partner staff needs approval first.'],
+      ['d-Matrix', sheet(CAMPAIGN, 2072683196), 'Partner company staff. Outreach to design partner staff needs approval first.'],
+      ['Qualcomm', sheet(CAMPAIGN, 642482260), 'Partner company staff. Check before contacting anyone here.']
+    ]
+  };
+
+  // ---- library: section -> [name, url, what]
+  var LIB = [
+    ['Process and reference', [
+      ['Inbound Applicant Processing', KEY.inbound, 'How to handle people who apply: channels, duplicate checks, screening, next steps and work trial hand-off.'],
+      ['Outreach Processes per Role and Source', KEY.outreach, 'How to find and contact people for each role: sources, who to leave out, which message to send and how to log it.'],
+      ['Trial Tasks', KEY.trial, 'The work trial brief for every role, plus how trials run and how they are decided.'],
+      ['Infinity Hiring Bar', KEY.bar, 'Must-have and preferred qualifications for each role, the score guide and the approved institutions.'],
+      ['Hiring Pipeline: A History', doc('1aVmhIY5H_KWbC4OFLR9CAEFxy3Y8b5varkwhv7sZLSw'), 'How hiring got here, month by month, and where it stands.'],
+      ['Hiring Campaign (document)', doc('1ptwJbGS8r3AHRYkXGw_O9S0sjcCMmdnsXSyvc1KHKXc'), 'The role list with a job description link under each role, and the standard outreach email.'],
+      ['Hiring Campaign Index', KEY.index, 'Every file in the Hiring Campaign folder, with what it holds and where it lives.'],
+      ['Hiring Campaign folder', KEY.folder, 'The Drive folder that holds every hiring file.']
+    ]],
+    ['Roles and job descriptions', [
+      ['Job Descriptions', fold('1Qp0aspxc1Hxm_ofmwqnDcEPQ9T_zT5r9'), 'Every job description, one doc per role.'],
+      ['Job Description Template', doc('1ugSRRPdtzl9BHXzpypP8Cv7f1eL1FmMN2dI4cp6V-K0'), 'The template every new job description is built from.'],
+      ['Infinity Public Content Archive', sheet('1uVhP4MhiS2tKWN2fA-n9msa3QlWHtOZNSbTLc6ijT7I'), "Infinity's public posts and articles, used to judge Social Media Writer candidates."]
+    ]],
+    ['Outreach', [
+      ['Hiring Outreach', fold('1lljKVubR5ysWEJaVCbLO7hzZ1yYsk1sl'), 'Outreach templates, ideas and status tracking.'],
+      ['Hiring Outreach Processes and Message Templates', KEY.templates, 'Message templates by source, Categories 1 to 7.'],
+      ['Hiring Outreach Status Tracking', KEY.tracking, 'The outreach log by source: Status and Outreach Date.'],
+      ['Hiring Outreach Ideas', doc('11aW4QwV97mOmLx7txEZcaQbDE6oJ9MUC3DmSGr9zvWs'), 'Outreach ideas.'],
+      ['Draft Email for Hiring', doc('1ucwh8_TijRNgzCvMbBKH4I17p52RsaVEMbXeEKqUdeg'), 'Email drafts for 15 and 30 minute call invites.'],
+      ['Message Drafts', doc('1NKuULBCfdB0o5fcu3qK3gQCzq8dhIrJw3KVfib1iVtw'), 'Candidate message drafts.'],
+      ['Research Engineer Hiring Comms', doc('1lEv95o63rbxBBSv_pASii2_rPnMmL5-8-HOvOeGYRIk'), 'Research Engineer hiring messages.']
+    ]],
+    ['Candidates and selection', [
+      ['Candidates and Selection', fold('1SBuE9Qw_6g6ITYtBK9RbhaoIRXC6DiVL'), 'Applicants, resumes, transcripts, agencies, outreach and offer paperwork.'],
+      ['Hiring Report', KEY.report, 'The live pipeline and every applicant tab.'],
+      ['Resume', fold('1TH-ftE33Ovd4YiZEnUa4ZECRISQn7vU1'), 'Candidate resumes. New resumes are uploaded here.'],
+      ['Hiring Transcripts', fold('1Egv4OKjt6neW6k0O2M4jRcT0LW3USRkB'), 'Transcripts of hiring calls.'],
+      ['Approved Institutions', sheet('1BmOaJa8IYEY78eYocfpS8zp-uy77aeCRjyjpAARpZ98'), 'The source list of schools and companies that count as approved.'],
+      ['Work Trials', fold('1pMfAnlbeJ_Y5l1J3y8GTofQUGSxX41WE'), 'Work trial briefs.'],
+      ['Work Trial Access System', KEY.access, 'Access to set up and remove for work trial candidates, with a per-candidate checklist and Day 1 welcome.'],
+      ['Hiring Communications', fold('1mlqHNsiiLZroPFuMntTVLnfKmxnzz92e'), 'Earlier hiring messages and the Handshake runners-up.'],
+      ['Options for Old LinkedIn Job Postings', doc('13dJY7dtfa5kjDk7OWkb9FyFOZ7eIUHDdAnfhf7RLFf8'), 'What to do with the older LinkedIn postings.']
+    ]],
+    ['Recruiting agencies', [
+      ['External Recruiting Agencies', fold('1PeSeYvj09lDpS0GHzyIwf4VgvUZIPTrg'), 'Agency candidates and CVs, the submission template and SOP.'],
+      ['Recruiting Agency Candidate Submission Template', sheet('1-RZ2dmV3CxD9sdvwS-sH1bndRSFbCafBbEZO9kxezK8'), 'The template agencies use to submit candidates.'],
+      ['Candidate Submission SOP for External Recruiting Firms', doc('1yERcr3cdPEj7tV_BsuUIwM07s3kJcvPrv79g2CkdvII'), 'How recruiting agencies submit candidates. Archived version.']
+    ]],
+    ['Offers and agreements', [
+      ['Offer Letter Templates', fold('1mUUF_qIGhIqOBk3pNTKCgSG4uwb4aiUK'), 'Offer letter, consulting, work trial and advisor agreement templates.'],
+      ['Full Time Offer Letter Template', doc('1waKgZ5vCSKJnr3DHvAomayTRPpg-4zQaZqpwwBDokPU'), 'Offer letter template.'],
+      ['Infinity_Offer_Letter_TEMPLATE.docx', file('1qyMnT-KBzQ82Fg6brgvIsGtKsM8u5SBr'), 'Offer letter template, Word version.'],
+      ['Infinity_Work_Trial_Agreement_TEMPLATE.docx', file('1P5o4QDKhDMNrNf5x1TjuEMv0N8QRcReE'), 'Work trial agreement template.'],
+      ['Work Trial Consulting Agreement', doc('1u2alfizgmcgFBmdOsnsw5iwYdNKfjV6fC0kRTP6Bhs4'), 'Work trial agreement.'],
+      ['Infinity_Consulting_Agreement_TEMPLATE.docx', file('1KsKwqMO141xj_vneIRGwCsOnmnXdDn2U'), 'Consulting agreement template.'],
+      ['Infinity_Advisor_Agreement_TEMPLATE.docx', file('1mT0z9vZ6kQ-XhnVnoRuLZSY0XrNFBZlJ'), 'Advisor agreement template.'],
+      ['Infinity Mutual Non-Disclosure Agreement (v.1)', file('1mMiCAC_ITFgvpgZBnY8J0qmS2vHMRn-4'), 'Mutual NDA.']
+    ]],
+    ['University sourcing', [
+      ['University Sourcing', fold('124mIBDusUwj1gIo4hBMCaVx_dFAGaz3q'), 'University graduate lists and other academic sourcing.'],
+      ['Institutions', fold('1vn9-isebHN5M1GZRwYVyQF34PwZ4Rtjx'), 'Per-school graduate lists for 2024 to 2026, consolidated masterfiles and Google Scholar research.'],
+      ['University Sourcing Hiring Role Mapping', KEY.mapping, 'Graduates ranked by role, with outreach priority. Start here for graduate outreach.'],
+      ['University Graduate Candidate-to-Role Mapping', sheet('1KmT7nk8EV2YwSM6H7_bxaKYmFNFjLCOIuKbTyCcfVG4'), 'Graduates matched to roles, October 28 version.'],
+      ['University_Graduates_Consolidated_Masterfile', sheet('1Q4uh2XxwS-sTaQcBtKm3GfXH6qkoDBcIhOPDOX2HxE4'), 'The consolidated university graduate list.'],
+      ['2026 Graduates Contact Masterfile', sheet('1T1Cz6XpJLnxOH2G-JPnatJhMIlgkFQt3aOV-SNWLo_A'), 'Class of 2026 graduates with both a LinkedIn URL and an email.'],
+      ['Harvard [2024 - 2026]', fold('1VCwvpieP63MG-JgZYT95HkwkNcFXpHYD'), 'Harvard graduate lists.'],
+      ['MIT [2024 - 2026]', fold('1dhn962OIuHStndN5bZWg4Z-rh2cO7T5o'), 'MIT graduate lists.'],
+      ['Stanford [2024 - 2026]', fold('1Csg-SXMC9FZlv8vOg-yXh3X4Zh_o9Tm3'), 'Stanford graduate lists.'],
+      ['Berkeley [2024 - 2026]', fold('1jjjGaIBBohQMjAP7QVVyVJ2kmpj9GuBh'), 'UC Berkeley graduate lists.'],
+      ['Princeton [2024 - 2026]', fold('1zvLvFPqOudH7yIPN9TtVkmF8ndghGHG9'), 'Princeton graduate lists.'],
+      ['Caltech [2024 - 2026]', fold('1erGrVRvWvhDR5dQWxCMHaEnJPKPfpX9D'), 'Caltech graduate lists.'],
+      ['Google Scholar Research (six schools)', sheet('1CWaI3SVmLnTlR7uUnGx-jdzQaSCgYaPfSLOkI0GHE-s'), 'Merged Google Scholar research across all six schools.'],
+      ['Frontier Physics - 2026 Graduates', sheet('1jTGkO_b6GKDy59zR6ELV8yEyk0CWzNw2xjSeiEErYrQ'), 'Physics graduates from the school lists, with the Chief of Staff shortlist.'],
+      ['Frontier Physics CoS - Outreach Plan', doc('1WItCR8kXLOasBr92Gi2CXgNAX9lzT_zGPVKO4ixayxA'), 'Outreach plan for the Frontier Physics Chief of Staff role.'],
+      ['How to Compile a Graduate Contact List', doc('1sgvNQbdGJzhvVH9xJ7DmxRzfeadm7xauEiKVEMh-_Pk'), 'Step-by-step guide for building a graduate contact list.'],
+      ['Olympiad Talent Index 2020-2026', sheet('1nEt9klRAV6xdrcP7sS-FFlCzwzmJv_i5D_moJwUCiR8'), 'IMO and IOI medallists.'],
+      ['PRL Bench Authors', sheet('1mGEq70lVfZVkezke7ndbRmFE5oIXXLupEOb2dEeteaI'), 'Authors of the PRL-Bench physics benchmark.'],
+      ['LinkedIn Alumni Data Providers', sheet('1FNwjzg0vkSDPwqZERa5btq5Yh1yJHa6bovjSYUFmygw'), 'A comparison of LinkedIn alumni data providers.']
+    ]],
+    ['Company sourcing', [
+      ['Company Sourcing', fold('1imxg1u__b7DixjJOLMtMHZ02KZVkgwer'), 'Org charts and hiring databases for target companies.'],
+      ['Company_Sourcing (DeepMind, Meta)', sheet('1JMIftR1_a_5ZKT-DpDGsHclcrHfi8QcJ93pID9WLy7Y'), 'People with papers credited to DeepMind or Meta.'],
+      ['Hit List', sheet('1jCs5Sp9ncjYxEgTDJAxUxFnwiPOID9IcXcq4u4s1rC8'), 'Researchers at DeepMind, OpenAI, Anthropic and NVIDIA.'],
+      ['Kernel Github Contributions Hiring DB', sheet('1eDqLypESxb6BbJc1QRPET3peX2rUdfiw_IVs1qnCUug'), 'Engineers sourced from kernel GitHub contributions.'],
+      ['ML Sys Research Paper Hiring DB', sheet('1F4NFJjvZUTpFepNTyaMwtA9Pq5jve3dRTbPrIjCfV5s'), 'Authors of ML systems papers, with contacts.'],
+      ['OpenAI Organizational Structure', sheet('1j6CKfKFpJGM-UelFShu8U-gPgKsa4A1cB5AM3r8iD60'), 'OpenAI staff by team.'],
+      ['Anthropic Org Chart.xlsx', file('1lJFinVQKeZ5TsRYhh_stMcKoL0wKwiG7'), 'Anthropic staff by team.'],
+      ['Jane Street Org Chart', sheet('1R9QUYrqtjGbcLddBh907BtD2euOIPgIv6Kp-jqGrPa4'), 'Jane Street staff.'],
+      ['Eigen AI Nebius Engineering Team', sheet('1Fxv-f3VKkoOTrT7SXMk6vbIc1DE3Yacelv3iqE25utA'), 'Eigen AI and Nebius engineers.'],
+      ['Master Consolidated Org Data.xlsx', file('1_gJITCxLxptLesF4dBqgbTmyeNZ_q8Fr'), 'Combined org data across the target companies.'],
+      ['Semiconductor Org Charts Top 25', sheet('1uC3TLNDkF8INqkcOmPhXECpz-MP05Oi2RRp-d9_EKlQ'), 'Org charts for the top 25 semiconductor companies.'],
+      ['Hiring Campaign-Personal Blogs', fold('1hgL_91dnOWc1GviCz4616gMzTZoHJRwQ'), 'Blog and X research: one doc per person, plus the workbook.']
+    ]],
+    ['GTM hiring', [
+      ['GTM Hiring', fold('11Nmimcbyxu0gZCtaQmTXHxh-JBL6Jt0X'), 'GTM hiring files.']
+    ]]
+  ];
+
+  // ---- helpers
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function link(text, url) {
+    var a = el('a', '', text);
+    a.href = url;
+    if (!framed) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+  function kindOf(url, forced) {
+    if (forced) return forced;
+    if (url.indexOf('/drive/folders/') > -1) return 'Folder';
+    if (url.indexOf('/spreadsheets/') > -1) return 'Sheet';
+    if (url.indexOf('/document/') > -1) return 'Doc';
+    return 'File';
+  }
+  function row(name, url, what, forced) {
+    var r = el('div', 'row');
+    var k = kindOf(url, forced);
+    r.appendChild(el('span', 'kind' + (k === 'Folder' ? ' folder' : ''), k));
+    var body = el('div');
+    body.appendChild(link(name, url));
+    if (what) body.appendChild(el('span', 'what', what));
+    r.appendChild(body);
+    return r;
+  }
+
+  // ---- inline links
+  Array.prototype.forEach.call(document.querySelectorAll('a[data-k]'), function (a) {
+    var u = resolve(a.getAttribute('data-k'));
+    if (u) { a.href = u; if (!framed) { a.target = '_blank'; a.rel = 'noopener'; } }
+  });
+
+  // ---- search index
+  var INDEX = [];
+  function add(name, url, what, kind) { INDEX.push({ name: name, url: url, what: what || '', kind: kind, hay: (name + ' ' + (what || '')).toLowerCase() }); }
+
+  // ---- tabs
+  Object.keys(TABS).forEach(function (id) {
+    var box = document.getElementById(id);
+    var sheetName = id === 'tabs-report' ? 'Hiring Report' : 'Hiring Campaign';
+    TABS[id].forEach(function (t) {
+      box.appendChild(row(t[0], t[1], t[2], 'Tab'));
+      add(sheetName + ' › ' + t[0], t[1], t[2], 'Tab');
+    });
+  });
+
+  // ---- library
+  var lib = document.getElementById('lib');
+  LIB.forEach(function (sec) {
+    var g = el('div', 'group');
+    g.appendChild(el('h3', '', sec[0]));
+    var rows = el('div', 'rows');
+    sec[1].forEach(function (f) {
+      rows.appendChild(row(f[0], f[1], f[2]));
+      add(f[0], f[1], f[2]);
+    });
+    g.appendChild(rows);
+    lib.appendChild(g);
+  });
+
+  // ---- roles
+  var roleList = document.getElementById('rolelist');
+  var chipBox = document.getElementById('rolechips');
+  var FILTERS = ['All', 'Priority', 'Executive', 'GTM & Growth', 'Operations', 'Talent', 'Engineering & Research'];
+  var current = 'All';
+  function drawRoles() {
+    while (roleList.firstChild) roleList.removeChild(roleList.firstChild);
+    ROLES.forEach(function (r) {
+      if (current === 'Priority' ? !r[2] : (current !== 'All' && r[1] !== current)) return;
+      var d = el('div', 'role');
+      var n = el('div', 'name', r[0]);
+      if (r[2]) n.appendChild(el('span', 'pri', 'Priority'));
+      n.appendChild(el('span', 'cat', r[1]));
+      d.appendChild(n);
+      var m = el('div', 'must');
+      m.appendChild(el('b', '', 'Must-haves: '));
+      m.appendChild(document.createTextNode(r[3] + '.'));
+      if (r[4]) {
+        m.appendChild(document.createElement('br'));
+        m.appendChild(el('b', '', 'Start sourcing with: '));
+        m.appendChild(document.createTextNode(r[4] + '.'));
+      }
+      d.appendChild(m);
+      var l = el('div', 'links');
+      if (r[5]) l.appendChild(link('Job description', r[5]));
+      l.appendChild(link('Hiring Bar', bar(r[6])));
+      if (r[7]) l.appendChild(link('Trial task', trial(r[7])));
+      d.appendChild(l);
+      roleList.appendChild(d);
+    });
+  }
+  FILTERS.forEach(function (f) {
+    var b = el('button', '', f);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', f === current ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      current = f;
+      Array.prototype.forEach.call(chipBox.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      drawRoles();
+    });
+    chipBox.appendChild(b);
+  });
+  drawRoles();
+  ROLES.forEach(function (r) {
+    if (r[5]) add(r[0] + ': job description', r[5], r[1] + ' role. ' + r[3] + '.');
+    add(r[0] + ': Hiring Bar', bar(r[6]), 'Must-have and preferred qualifications with score examples.');
+    if (r[7]) add(r[0] + ': trial task', trial(r[7]), 'The work trial brief for this role.');
+  });
+
+  // ---- search
+  var q = document.getElementById('q');
+  var results = document.getElementById('results');
+  var count = document.getElementById('count');
+  function runSearch() {
+    var terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    while (results.firstChild) results.removeChild(results.firstChild);
+    if (!terms.length) { results.hidden = true; count.hidden = true; return; }
+    var seen = {};
+    var hits = INDEX.filter(function (it) {
+      var ok = terms.every(function (t) { return it.hay.indexOf(t) > -1; });
+      if (!ok || seen[it.name + it.url]) return false;
+      seen[it.name + it.url] = 1;
+      return true;
+    });
+    count.hidden = false;
+    count.textContent = hits.length ? hits.length + (hits.length === 1 ? ' match' : ' matches') : 'Nothing matches. Try a shorter word, or open the Hiring Campaign Index for the full file list.';
+    results.hidden = !hits.length;
+    hits.forEach(function (it) { results.appendChild(row(it.name, it.url, it.what, it.kind)); });
+  }
+  q.addEventListener('input', runSearch);
+
+  // ---- approved institutions: links only, the list stays in the sheet
+  var apBox = document.getElementById('approved-links');
+  apBox.appendChild(row('Approved Institutions tab', sheet(REPORT, 1706169574), 'The working list in the Hiring Report, with spelling variants. The Approved column checks against it.', 'Tab'));
+  apBox.appendChild(row('Approved Institutions', sheet('1BmOaJa8IYEY78eYocfpS8zp-uy77aeCRjyjpAARpZ98'), 'The source list of approved schools and companies.'));
+
+  // ---- browser-only storage
+  function load(key) { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; } }
+  function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+
+  // ---- guide picker
+  var GUIDES = [['guide-inbound', 'Someone applied'], ['guide-third', 'A recruiter sent someone'], ['guide-outreach', 'We are reaching out'], ['guide-trial', 'Starting a work trial'], ['guide-asks', 'A candidate asked a question']];
+  var tabBox = document.getElementById('guidetabs');
+  function selectGuide(id) {
+    GUIDES.forEach(function (g, i) {
+      document.getElementById(g[0]).hidden = g[0] !== id;
+      tabBox.children[i].setAttribute('aria-pressed', g[0] === id ? 'true' : 'false');
+    });
+  }
+  GUIDES.forEach(function (g) {
+    var b = el('button', '', g[1]);
+    b.type = 'button';
+    b.addEventListener('click', function () { selectGuide(g[0]); });
+    tabBox.appendChild(b);
+  });
+  function route() {
+    var h = (location.hash || '').slice(1);
+    if (GUIDES.some(function (g) { return g[0] === h; })) {
+      selectGuide(h);
+      document.getElementById('guides').scrollIntoView();
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#guide-"]'), function (a) {
+    a.addEventListener('click', function () { selectGuide(a.getAttribute('href').slice(1)); });
+  });
+  selectGuide('guide-inbound');
+  window.addEventListener('hashchange', route);
+  route();
+
+  // ---- tick-off steps
+  function tickify(box, key, daily) {
+    var items = box.querySelectorAll('ol > li, .check ul > li');
+    if (!items.length) return;
+    var today = new Date().toDateString();
+    var st = load(key);
+    var ticks = (st && (!daily || st.day === today) && st.ticks) || [];
+    var bar = el('div', 'ticks'), meter = el('span', 'meter'), fill = el('i'), label = el('span');
+    var clear = el('button', 'linkbtn', 'Clear ticks');
+    clear.type = 'button';
+    meter.appendChild(fill);
+    bar.appendChild(meter); bar.appendChild(label); bar.appendChild(clear);
+    var boxes = [];
+    function draw() {
+      var n = 0;
+      boxes.forEach(function (c, i) {
+        c.checked = ticks.indexOf(i) > -1;
+        items[i].classList.toggle('done', c.checked);
+        if (c.checked) n++;
+      });
+      fill.style.width = Math.round(100 * n / items.length) + '%';
+      label.textContent = n + ' of ' + items.length + ' ticked' + (daily ? '. Resets each day.' : '');
+      clear.hidden = !n;
+    }
+    Array.prototype.forEach.call(items, function (li, i) {
+      var c = document.createElement('input');
+      c.type = 'checkbox';
+      c.id = key.replace(/\W+/g, '-') + '-' + i;
+      c.setAttribute('aria-label', 'Mark step ' + (i + 1) + ' done');
+      c.addEventListener('change', function () {
+        ticks = ticks.filter(function (x) { return x !== i; });
+        if (c.checked) ticks.push(i);
+        save(key, { day: today, ticks: ticks });
+        draw();
+      });
+      li.insertBefore(c, li.firstChild);
+      boxes.push(c);
+    });
+    clear.addEventListener('click', function () { ticks = []; save(key, { day: today, ticks: ticks }); draw(); });
+    var anchor = box.querySelector('.src') || box.querySelector('h3');
+    anchor.parentNode.insertBefore(bar, anchor.nextSibling);
+    draw();
+  }
+  ['guide-inbound', 'guide-outreach', 'guide-third', 'guide-trial'].forEach(function (id) {
+    tickify(document.getElementById(id), 'hub.ticks.' + id, false);
+  });
+  tickify(document.getElementById('dailycheck'), 'hub.daily', true);
+
+  // ---- score calculator (rule from the Infinity Hiring Bar; 0 stands for "4 or below")
+  var BAR = {"CFO":{"job":"Raise $100M+ in debt financing for chips, compute capacity and data centers, then run finance: board reporting, lender relations, FP&A and accounting. Based in San Francisco.","must":["Has structured, negotiated and closed large debt financings in a lead role.","Has an existing network across institutional debt providers, venture lenders, commercial banks and infrastructure finance partners.","Has led board financial presentations and investor relations alongside equity fundraising."],"pref":["Understands compute infrastructure, data center procurement and server capacity.","Compute economics, structured waterfall financing, data center leases or capital-intensive hardware operations.","Corporate finance, FP&A, scenario modeling and working capital management at a fast-growing startup.","Has supported go-to-market teams, negotiated vendor agreements and reviewed customer SOWs."]},"GTM":{"job":"Turn Infinity's engineering results into signed agreements with chipmakers, hyperscalers, AI clouds and edge-device makers, owning deal structure, negotiation and close alongside the founder. Full-time, on-site in San Francisco.","must":["Has personally led and closed complex enterprise software or deep-tech infrastructure deals (not only supported them).","Has secured six-figure commercial agreements.","Can hold deep technical conversations with senior engineering leaders, compiler architects and infrastructure executives."],"pref":["Has secured eight-figure commercial agreements.","Has structured commercial arrangements that combine upfront enablement fees, recurring licensing and production-volume royalties.","A hands-on operator who has done well in a fast-paced, early-stage environment.","Understands AI infrastructure, LLM inference serving, GPU, NPU or TPU architectures, or compiler and kernel optimization.","Has sold to chipmakers, hyperscalers or AI and GPU cloud providers.","Has built a sales motion from scratch as a founder or early sales hire."]},"Social Media Writer":{"job":"Write Infinity's public technical content: posts on LinkedIn and X, research write-ups, press releases and video captions about ML systems and AI chips, for engineers and researchers. Based in San Francisco.","must":["Can read a benchmark table or an ML paper and explain it correctly.","Has published posts or newsletters about deep technology that found real readers (links required).","Writes at a research-lab standard: every number checked, and still something people want to finish."],"pref":["Knows what works on LinkedIn and what works on X, and writes for each.","Turns new results into accurate posts quickly.","Comfortable writing captions for short video clips.","A computer science or engineering background.","Has written press releases as well as social posts, and coordinated announcements with partner companies.","Has written about AI infrastructure or semiconductors for a technical audience."]},"Project Manager":{"job":"Own delivery across Ignition, Autoresearch and the Infinity on-device app: release plans, partner milestone plans and the weekly rhythm that keeps a fast-moving research team shipping on time. Based in San Francisco.","must":["Project, program or technical program management at an AI infrastructure, semiconductor, cloud or software company.","Has delivered work against external deadlines or contract milestones.","Has owned at least one release end to end: an app taken through store review, or a deliverable accepted by an external customer.","Comfortable with models, accelerators, kernels, benchmarks, quantization and tokens per second, enough to judge whether a milestone was met."],"pref":["Can read a Statement of Work and turn its deliverables and acceptance criteria into a plan.","Writes short, precise updates that founders, engineers and partner executives rely on, keeps their own records and follows up before anyone has to ask.","Chip bring-up or compiler experience.","Inference serving experience, such as vLLM or SGLang.","On-device AI: MLX or Metal, Qualcomm on-device AI, or Windows on Arm.","MLPerf-style benchmarking."]},"Research Paper Writer":{"job":"Turn Infinity's research results into papers strong enough for peer-reviewed venues, owning each from outline and venue choice through submission, rebuttal, camera-ready and arXiv. Based in San Francisco.","must":["Has substantive published research in areas close to ML or systems.","Reads code and checks the numbers in a result themselves.","Explains dense results to expert reviewers precisely, without overstating them.","Has been through peer review and knows what reviewers push back on."],"pref":["Can find the contribution in a result and frame it for the right venue.","Can keep several papers in flight at once in a small, fast-moving team.","Papers at peer-reviewed ML or systems conferences such as NeurIPS, ICML, ICLR, MLSys or ASPLOS.","Experience with ML systems, compilers or accelerator programming.","Research in automated ML research or code generation.","Has reproduced published baselines and results from other groups."]},"Research Scientist":{"job":"Build agents that reproduce published ML research, and the benchmarks and graders that check their work honestly. Full-time, on-site in San Francisco.","must":["Real research or research-engineering experience, including reproducing published results.","Has built with coding agents or LLMs: tool-use loops and systems where the model does the work and tests catch what it gets wrong.","A test-first, adversarial approach: has built checks that catch faked or wrong results.","Has designed evaluations or rubrics that need defensible judgment calls."],"pref":["Fluent in Python.","Can read GPU kernel code, training pipelines and inference-serving stacks well enough to judge whether a reproduction is real.","Has designed LLM evaluations or benchmarks, and knows PaperBench, SWE-bench or similar well enough to critique them.","GPU-backed ML systems work: kernel optimization, inference serving (vLLM, SGLang, TensorRT) or distributed training.","Has built or run long-running autonomous agent loops (checkpoint and resume, budget-aware planning, multi-hour unattended runs).","Makes a system's internal state visible to the whole team, for example through Slack-based ops tooling."]},"CTO":{"job":"Run Infinity's engineering team day to day, own the long-term architecture of Ignition and the inference libraries it generates, and hire the engineers and engineering managers who join. Based in San Francisco.","must":["Has led a team of engineers and gotten results from it.","Has done leading work in kernel or inference optimization themselves, with speedups they can point to.","Knows how to get strong work from each engineer they manage."],"pref":["Keeps up with new work in kernel and inference optimization.","Has founded or co-founded a company.","Has published research in AI systems or kernel optimization.","Has built inference or kernel software at a major chip company or AI lab."]},"Chief Strategy Officer":{"job":"Build and keep current Infinity's model of the economics of AI across chips, energy, memory, data centers and software, and use it to make C-suite decisions on product lines, research, customers, messaging and acquisitions. Based in San Francisco.","must":["Understands how chips, memory, energy and data centers shape the cost of running AI.","Has built a market model and used it to make a decision.","Has owned senior decisions about products, customers or acquisitions.","Follows AI inference software well enough to judge which product and research bets are realistic."],"pref":["Explains a complex technical market simply.","Has worked at a chip company, cloud provider or AI infrastructure company.","M&A or corporate development experience.","A research background in AI systems or hardware."]},"Cybersecurity":{"job":"Own security across the company: protect partner IP shared under NDA, secure the AI agents that run code on partner hardware, harden identity and cloud infrastructure, and lead incident response. Based in San Francisco.","must":["Has built or led a security program at a technology company.","Knows cloud and identity security well and still reviews code and architecture themselves.","Familiar with AI systems security, such as prompt injection and sandbox escape in LLM agents."],"pref":["Can tell which few risks to fix first and explain why to people who are not security experts.","Has worked in hardware, cloud or AI infrastructure.","Has worked with frameworks such as SOC 2 or ISO 27001.","Has protected pre-release hardware details, such as chips under NDA or not yet back from the fab.","Has been the first or only security hire at an early-stage company."]},"Fractional / Contract Cybersecurity Engineer":{"job":"Do hands-on security work on a fractional or contract basis: sandboxing and permissions for the AI agents that run code on partner hardware, identity and cloud hardening, and keeping partner IP within NDA terms. There is no separate JD; this page is derived from the Chief Cybersecurity Officer JD (San Francisco), keeping its hands-on work and dropping the leadership requirement.","must":["Knows cloud and identity security well and does the hands-on work.","Reviews code and architecture for security problems themselves.","Familiar with AI systems security, such as prompt injection and sandbox escape in LLM agents."],"pref":["Can tell which few risks to fix first and explain why to people who are not security experts.","Has worked in hardware, cloud or AI infrastructure.","Has worked with frameworks such as SOC 2 or ISO 27001.","Has protected pre-release hardware details, such as chips under NDA or not yet back from the fab.","Writes security policies practical enough that engineers follow them."]},"Chief of Staff":{"job":"Collect every task the company needs done, give each an owner and a clear goal, and run the operations cadence, hiring campaign, investor follow-up and events so nothing gets dropped. Based in San Francisco.","must":["Brings order to scattered work and turns it into a plan.","Can send email on the company's behalf and get it right.","Runs effective meetings and writes clearly."],"pref":["Conscientious and professional; notices things others miss.","Thinks through delicate situations with candidates and the team and writes the message that handles them.","Prior experience as a chief of staff.","Project management experience at a fast-moving company.","Experience running recruiting outreach or events."]},"Frontier Physics Chief of Staff":{"job":"Recruit about fifty senior theoretical physicists to write and review Frontier Physics benchmark problems, run the call sequence and advisory board, keep problems moving through review and prepare the launch. San Francisco, on-site if full-time; a part-time role can sit alongside a university position.","must":["Has a physics background (a degree, a PhD or research time) strong enough to read a quantum gravity abstract and know what it claims.","Writes things people finish, with samples to show.","Has run something end to end that other people depended on.","Can hold a call with a senior academic without deferring or overclaiming."],"pref":["Has organized a conference.","Has spent time around a review panel, a scientific advisory board or a grant program.","Has watched a benchmark get built and has a view on why some get cited and others do not.","Has a network in theoretical physics."]},"Hardware Access":{"job":"Get Infinity access to every AI accelerator on its list by renting, buying or securing boards through chipmaker relationships, and write a standard operating procedure for acquiring each chip. Based in San Francisco.","must":["Has business development instincts: can sell a company on giving away something it has very little of.","Writes a short, convincing case for a partnership.","Writes SOPs specific enough that someone else can follow them without asking."],"pref":["Keeps at a request until it turns into access, and switches routes when one closes.","Has business development or sales experience.","Is familiar with cloud platforms that rent GPUs and other accelerators.","Has worked with a data center or hosting provider.","Has worked with hardware vendors under NDA."]},"Talent Partner":{"job":"Lead Infinity's alumni outreach: write personal messages to alumni and recent graduates, source researchers, engineers and operators, run alumni events and build a repeatable recruiting process. Based in San Francisco; compensation may be mostly commission-based.","must":["Has a business development, go-to-market or sales outreach background.","Has strong connections across alumni associations, professional networks and research groups.","Builds relationships easily and can explain why an early-stage AI company is worth a strong candidate's time."],"pref":["Can spot strong candidates from many backgrounds and fields.","Has alumni ties to the universities we recruit from.","Has recruited researchers or engineers.","Has worked in a commission-based role, such as sales or business development.","Sources candidates directly instead of relying on inbound applications."]},"Talent Acquisition":{"job":"Write the one message a researcher at a frontier lab actually reads, run the first call end to end and close seven-figure offers against counters from the same labs. Full-time, on-site in San Francisco.","must":["Cold outbound that works, shown by reply rates and hires that started as a first message.","Exceptional presence on a call: makes strangers comfortable fast and reads a room over Zoom.","Genuine care for candidates, including the ones who say no."],"pref":["Has hired out of a frontier lab or a top research group.","Has recruited ML researchers, systems engineers or compiler engineers.","Has a network in the Bay Area AI research scene.","Has worked on both the agency and in-house sides."]},"Researcher - Hardware Enablement Agent":{"job":"Build Ignition, the agent that takes a new AI accelerator from bare firmware to running open LLMs by generating every layer of the stack and validating each one through a strict test ladder. Full-time, on-site in San Francisco.","must":["Has low-level systems experience in at least two of: firmware or bare-metal, Linux kernel and drivers, compilers and codegen, GPU or accelerator kernels, ML inference internals.","Test-first: makes each layer provably correct against a reference before building the next.","Fluent in Python and at least one systems language (Rust, C or C++)."],"pref":["Has built with coding agents or LLMs: tool-use loops and systems where the model writes code and tests catch its mistakes.","Works from incomplete or wrong information: reverse-engineers undocumented hardware behavior and builds a validated model anyway.","Has brought up a new accelerator, board or ISA, vendor-side or by reverse-engineering it.","Has contributed to LLVM, MLIR, vLLM, TVM or a hardware vendor's compiler or runtime stack.","Familiar with non-GPU execution models: dataflow, wafer-scale, in-memory or analog compute, RISC-V mesh.","Has used RTL simulation (Verilator, Icarus Verilog) to validate against a chip model before hardware exists.","Distributed training or inference experience (NCCL, Megatron-LM, DeepSpeed) and collective-communication internals."]},"Researcher - Global Inference Library Engineer":{"job":"Build Infy, an AI-generated inference library that targets every major accelerator and model category and is kept up to date as chips, models and optimization techniques change. Full-time, on-site in San Francisco.","must":["Has real experience with ML inference internals: vLLM-style serving stacks, attention kernels, KV cache, quantization or continuous batching.","Comfortable writing GPU kernels in CUDA, ROCm/HIP or Triton.","Has built with coding agents or LLMs: tool-use loops and systems where the model writes code and tests or benchmarks catch regressions.","Fluent in Python and at least one systems language (Rust, C or C++)."],"pref":["Reads research papers and implements their ideas directly, not only from existing open-source code.","Has contributed to vLLM, TVM, LLVM, MLIR or a hardware vendor's compiler or runtime stack.","Distributed inference or training internals (NCCL, Megatron-LM, DeepSpeed) and collective-communication algorithms.","Familiar with model categories beyond LLMs: vision, audio, multimodal or robotics inference.","Has built or maintained a benchmark suite or performance regression system at scale.","Has reproduced results from ML systems papers (KernelBench-style benchmarks, search-based kernel optimization)."]},"Researcher - Debugger Generation Agent Engineer":{"job":"Build the agent that generates a debugger for a new AI accelerator, centred on continuous checkpointing and restore so a run can be stepped through in both directions. Full-time, on-site in San Francisco.","must":["Has built a debugger, or relied on one hard enough to know where it falls short, ideally tracking a bug down to the silicon.","Has a real model of program state on hardware: memory models, execution ordering and the cost of capturing and restoring state on parallel machines.","Fluent in Python and at least one systems language (Rust, C or C++)."],"pref":["Has built or worked with a time-travel, record-replay or checkpoint-restore system (rr, gdb reverse debugging, WinDbg Time Travel, CRIU or their own).","Has built tools whose primary user is an agent rather than a human.","Firmware, bare-metal, on-chip debug or JTAG experience.","Has worked on AI accelerators or mobile SoCs such as Snapdragon and its Hexagon DSP.","Has hunted intermittent numerical bugs in ML models."]},"Researcher - AI-Optimized Inference":{"job":"Point an AlphaEvolve-style propose-evaluate-keep loop at inference kernels, batching, data movement and scheduling, aiming for a stack at least 50% faster than today's inference libraries. Full-time, on-site in San Francisco.","must":["Has made an attention kernel, a matmul or an inference serving path meaningfully faster and can explain why.","Has a solid grasp of inference internals: kernels, batching, KV cache and scheduling.","Writes Python and a systems language, with hands-on kernel work in CUDA, ROCm/HIP, Triton or similar."],"pref":["Familiar with search- or evolution-based optimization: AlphaEvolve-style loops, superoptimization or autotuning.","Measures performance with discipline, against a reference, and is not flattered by a convenient benchmark.","Has written high-performance attention or matmul kernels by hand.","Has worked on code evolution, superoptimizers or autotuners such as Ansor or Triton's autotuning.","Has contributed to vLLM, SGLang, TensorRT-LLM or a comparable inference serving stack.","Has built the evaluation harness at the center of an optimization loop and seen how harnesses get gamed."]},"Researcher - Chip Simulation Engineer":{"job":"Build the CPU-run simulator that reproduces an AI accelerator's behaviour faithfully enough for Ignition and Infy to write and prove kernels before the silicon arrives, and keep it pinned to real chips. Full-time, on-site in San Francisco.","must":["Has built or extended a simulator or emulator, functional or cycle-accurate (gem5, QEMU, Spike, Verilator or their own).","Has working computer-architecture intuition: knows what determines throughput and where stalls hide.","Fluent in Python and a systems language (C, C++ or Rust).","Test-first: holds the reference everything is measured against to a higher standard than the code it measures."],"pref":["Comfortable when the spec is incomplete or wrong: reverse-engineers real behaviour and ships a model they can defend.","Has built an ISA simulator or emulator end to end.","Has a hardware-design background: HLS, Verilog, or time on the vendor side of a chip.","Is familiar with non-GPU execution models.","Uses performance modeling or roofline analysis as regular practice.","Has built with coding agents and knows where the tests have to catch the model."]},"Researcher - Chip Performance Profiling Engineer":{"job":"Build the agent that generates a profiler for a new chip, attributing runtime to every operation and sub-operation of an inference pass so engineers can see which step is the bottleneck. Full-time, on-site in San Francisco.","must":["Has real performance-analysis experience on hard problems and knows which numbers can be trusted.","Low-level systems background: hardware counters, tracing, sampling and instrumentation.","Has built measurement tools where documentation for the target was thin or absent.","Fluent in Python and at least one systems language (Rust, C or C++)."],"pref":["Statistical care: accounts for the observer effect, noise and sample size before reporting a result.","Has built a profiler, tracer or telemetry pipeline that other people relied on.","Knows the internals of perf, VTune or Nsight, not just their front ends.","Has worked directly with hardware performance counters.","Hands-on experience building with coding agents."]},"Rubric Quality Researcher - Research Replication":{"job":"Improve ResearchBench's automatic paper-to-task-graph pipeline until generated rubrics are a credible substitute for expert ones, and own the evaluation ladders and audits that keep the benchmark honest.","must":["Has an ML research background with deep hands-on LLM experience: prompt and pipeline design, LLM-as-judge evaluation, structured output at scale.","Strong Python; has owned a production pipeline end to end while working with others on it.","Can read and decompose papers across inference systems, training methods, quantization and kernels, fuzzing and simulation."],"pref":["Statistical rigor and evaluation taste.","Has reproduced papers themselves.","Familiar with PaperBench or SWE-bench-style benchmarks.","Experience with agent harnesses."]},"Training Engineer - Research Replication":{"job":"Build the replication-optimized agent for ResearchBench: a resumable multi-session harness, RL and fine-tuning from graded run transcripts, anti-fabrication checks and parallel GPU infrastructure.","must":["Has built agent scaffolds: loops around models using the Claude Agent SDK, Codex CLI or equivalent, not just API calls.","Has RL or fine-tuning experience.","Systems fluency: Linux, containers, GPU environments and long-running pipeline orchestration."],"pref":["Has an adversarial mindset about evaluation integrity.","Experience with coding agents or benchmarks such as SWE-bench, MLE-bench or PaperBench.","RL with verifiable rewards (RLVR) or code-execution feedback.","Can debug a wedged multi-hour run from its transcript."]},"Ignition Implementation":{"job":"Design and build, within one month, a working prototype of Ignition, the agentic system that takes accelerator hardware from low-level execution to LLM inference readiness, starting on an existing platform such as CUDA, ROCm or Metal/MLX.","must":["Senior-level systems, compiler, ML infrastructure or accelerator software experience.","Strong C/C++, Python and systems debugging skills.","Has used at least one accelerator programming stack: CUDA, ROCm/HIP, Metal/MLX, XLA/PJRT, Triton, TVM, a custom ASIC SDK or embedded/firmware toolchains.","Has built automation around code generation, CI, test harnesses and log-driven repair loops."],"pref":["Has written correctness and performance tests for low-level numerical code.","Familiar with transformer inference internals: GEMM, attention, KV cache, RoPE, normalization, batching and quantization basics.","Familiar with GPU or accelerator execution models, memory hierarchies, DMA or unified memory, synchronization and profiling.","Can read and reason about compiler output, assembly, IR, generated kernels or binary execution behavior.","Comfortable working in ambiguous, research-heavy environments."]},"Researcher - Binary Generation (AI Compiler)":{"job":"Train a model that goes from a plain description of what code should do straight to the binary a chip executes (or MLIR bytecode), owning the data engine, curriculum, verification and benchmarks. Full-time, on-site in San Francisco.","must":["Has trained or fine-tuned models and built the data pipelines that feed them, beyond calling an API.","Has a compiler and codegen background: LLVM, MLIR, TableGen or a backend they built.","Is comfortable at the byte level: machine code, instruction encoding, ABIs, ELF, linkers and loaders.","Fluent in Python and at least one systems language (Rust, C or C++)."],"pref":["Can design a benchmark that decides whether an approach works instead of one that flatters it.","Has trained models that generate code, or worked on program synthesis or neural compilation.","Has written an assembler, linker or loader from scratch.","Has shipped an LLVM or MLIR backend for real hardware.","Has worked on instruction-set encoding, vendor-side or from the outside.","Has built large synthetic-data pipelines, or used RTL simulation to validate codegen before hardware existed."]},"Researcher - Decompilation (Inverse Compiler)":{"job":"Build the inverse of Infinity's compiler: a model that turns assembly or raw binary back into a high-level program that recompiles to it, plus the round-trip verification, datasets and benchmarks around it. Full-time, on-site in San Francisco.","must":["Has trained models and owned the data pipelines behind them, beyond calling an API.","Has program-analysis or reverse-engineering depth: disassembly, binary analysis, recovering structure from artifacts.","Fluent in Python and a systems language (Rust, C or C++)."],"pref":["Has worked on program synthesis, neural decompilation or code models, or on generating outputs that must satisfy a hard, machine-checkable constraint.","Has a sharp sense for evaluation where looking plausible and being correct diverge.","Is familiar with decompilation or code-generation benchmarks such as ProgramBench.","Has real time in reverse-engineering tooling: Ghidra, IDA, Binary Ninja or angr.","Has a compiler background.","Has built large synthetic-data pipelines."]},"Researcher - Performance Optimization Agent":{"job":"Build the agent that measures a codebase, proposes optimizations and proves each faster version behaves identically against a test suite synthesized from production behaviour. Full-time, on-site in San Francisco.","must":["Has made real code meaningfully faster and can explain why each fix worked.","Deep in more than one place slowness hides: algorithms and data structures, memory and cache, database and query, or systems and kernel optimization.","Has designed systems where a model proposes changes and a test harness catches the wrong or slower ones.","Fluent in Python and at least one systems language (Rust, C or C++)."],"pref":["Fluent with profilers and led by the data rather than intuition.","Has worked on an autotuner or superoptimizer, or built search over program transformations.","Has squeezed a kernel to peak performance on a real accelerator.","Has contributed to a compiler or a performance-critical runtime stack.","Has built systems with coding agents and knows where they need constraining."]},"Researcher - Global Inference Library (Infy)":{"job":"Build Infy, one inference library that runs any open model on any accelerator close to the hardware's real peak behind a single stable API, hiding differences in execution model, memory hierarchy, interconnect and quantization. Full-time, on-site in San Francisco.","must":["Deep familiarity with ML inference internals (attention kernels, KV cache, continuous batching, speculative decoding, quantization) from work in vLLM, SGLang, TensorRT-LLM or similar.","A performance-engineering instinct: profiles before rewriting and can read a roofline.","Fluent in Python and at least one systems language (Rust, C or C++).","Test-first: has built correctness harnesses that check results against a trusted reference."],"pref":["Comfortable across the systems stack, from the serving API down to memory movement, kernel launch and interconnect.","Has contributed to vLLM, SGLang, TensorRT-LLM, TVM or a comparable inference or compiler stack.","Has worked on quantization algorithms or kernels.","Has brought up inference on non-GPU hardware: dataflow, wafer-scale, in-memory compute or RISC-V mesh.","Distributed inference experience with a real understanding of collective communication.","Has built with coding agents and knows where tests have to catch the model's code."]}};
+  function scoreOf(m, n, p, q) {
+    var miss = n - m, half = p * 2 >= q;
+    if (miss === 0) return p === q ? 10 : half ? 9 : p >= 1 ? 8 : 7;
+    if (miss === 1) return half ? 7 : p >= 1 ? 6 : 5;
+    if (miss === 2 && half) return 5;
+    return 0;
+  }
+  var calcRole = document.getElementById('calc-role'), mustBox = document.getElementById('calc-must'), prefBox = document.getElementById('calc-pref');
+  var calcInst = document.getElementById('calc-inst'), calcId = document.getElementById('calc-id');
+  var calcRes = document.getElementById('calc-result'), calcNum = document.getElementById('calc-num');
+  var calcHead = document.getElementById('calc-head'), calcBody = document.getElementById('calc-body'), calcCounts = document.getElementById('calc-counts');
+  ROLES.forEach(function (r, i) { var o = el('option', '', r[0]); o.value = i; calcRole.appendChild(o); });
+  function fillBoxes(box, list, prefix) {
+    while (box.firstChild) box.removeChild(box.firstChild);
+    list.forEach(function (text, i) {
+      var lab = el('label'), c = document.createElement('input');
+      c.type = 'checkbox';
+      c.id = prefix + i;
+      lab.htmlFor = c.id;
+      c.addEventListener('change', drawCalc);
+      lab.appendChild(c);
+      lab.appendChild(el('span', '', text));
+      box.appendChild(lab);
+    });
+  }
+  function ticked(box) { return box.querySelectorAll('input:checked').length; }
+  function drawCalc() {
+    var b = BAR[ROLES[+calcRole.value][0]], n = b.must.length, q = b.pref.length, m = ticked(mustBox), p = ticked(prefBox);
+    var rules = calcInst.checked && calcId.checked, any = m + p > 0 || calcInst.checked || calcId.checked, s = scoreOf(m, n, p, q);
+    calcNum.textContent = !any ? '?' : s ? String(s) : '4 or below';
+    calcNum.className = 'num' + (any && !s ? ' small' : '');
+    calcRes.className = 'result' + (any && s >= 7 && rules ? ' ok' : '');
+    if (!any) {
+      calcHead.textContent = 'No boxes ticked yet';
+      calcBody.textContent = 'Tick what the resume and profile show.';
+    } else if (s >= 7 && rules) {
+      calcHead.textContent = 'At or above the bar of 7';
+      calcBody.textContent = 'Next step: a first call, then a paid work trial.';
+    } else if (s >= 7) {
+      calcHead.textContent = 'Clears the score, but a standing rule is not ticked';
+      calcBody.textContent = 'Both standing rules must be met before a first call.';
+    } else if (s) {
+      calcHead.textContent = 'Below the bar of 7';
+      calcBody.textContent = 'Check what is missing. We hire for people more than for roles, so check the other open roles too.';
+    } else {
+      calcHead.textContent = 'Two or more must-haves are missing';
+      calcBody.textContent = 'Not a fit for this role. Check the other open roles before closing them out.';
+    }
+    calcCounts.textContent = any ? 'Must-haves met: ' + m + '/' + n + '. Preferred met: ' + p + '/' + q + '.' : '';
+  }
+  function drawRole() {
+    var r = ROLES[+calcRole.value], b = BAR[r[0]], job = document.getElementById('calc-job');
+    while (job.firstChild) job.removeChild(job.firstChild);
+    job.appendChild(document.createTextNode(b.job + ' '));
+    if (r[5]) { job.appendChild(link('Job description', r[5])); job.appendChild(document.createTextNode(' · ')); }
+    job.appendChild(link('Hiring Bar tab', bar(r[6])));
+    document.getElementById('calc-must-h').textContent = 'Must-have qualifications (' + b.must.length + ')';
+    document.getElementById('calc-pref-h').textContent = 'Preferred qualifications (' + b.pref.length + ')';
+    fillBoxes(mustBox, b.must, 'calc-m-');
+    fillBoxes(prefBox, b.pref, 'calc-p-');
+    drawCalc();
+  }
+  calcRole.addEventListener('change', drawRole);
+  calcInst.addEventListener('change', drawCalc);
+  calcId.addEventListener('change', drawCalc);
+  document.getElementById('calc-clear').addEventListener('click', function () {
+    calcInst.checked = false; calcId.checked = false;
+    drawRole();
+  });
+  drawRole();
+
+  // ---- quiz: [question, options, index of the right one, the rule]
+  var QUIZ = [
+    ['A new application comes in from someone who is already in the Hiring Report. What do you do?', ['Add a new row for the new application', 'Update their existing row', 'Delete the old row and start again'], 1, 'Search every tab by name and email first. If the person is there, update their row instead of adding a new one.'],
+    ['A candidate interned at an approved company and studied at a school that is not on the list. Are they Approved?', ['Yes', 'No', 'Only for engineering roles'], 1, 'Only a degree or a full-time role counts. Internships, contract work, visiting stays and certificates do not.'],
+    ['A candidate meets every must-have and none of the preferred qualifications. What do they score?', ['5', '7', '10'], 1, 'Every must-have with no preferred scores 7, which is the bar.'],
+    ['An agency sends a strong profile with the name withheld. What next?', ['Score it and book a call', 'Ask for the full name and a profile before reviewing', 'Forward it for the fit decision'], 1, 'We need a real, checkable identity. Profiles with the name withheld are not reviewed.'],
+    ['Who decides which Approved candidates get a first call?', ['Whoever logged the applicant', 'The CEO', 'The agency that sent them'], 1, 'The fit decision on Approved candidates goes to the CEO.'],
+    ['You have no confirmed email for someone on your outreach shortlist. What do you do?', ['Guess the address from the company pattern', 'Send a LinkedIn connection request, then the message once they accept', 'Message them with an automation tool'], 1, 'Email is used only with a confirmed address. LinkedIn messages are sent by hand, never with an automation tool.'],
+    ['Someone replies "not now" to an outreach email. What do you do?', ['Follow up every week', 'Note it in the tracking sheet and do not write again about that role', 'Remove them from every list'], 1, 'Note the reply in the tracking sheet. Do not write to them again about the same role.'],
+    ['A general interest email arrives with no role named. Does it get an acknowledgement?', ['No, only people who name a role', 'Yes, every new applicant gets one', 'Only if they are Approved'], 1, 'The acknowledgement from careers@infinity.inc goes to every new applicant, general interest included.'],
+    ['A candidate asks what the role pays. What do you do?', ['Share the range you have heard', 'Send it to escalation', 'Tell them pay is discussed after the trial'], 1, 'Offers and compensation go to the CEO. Ask in one clear sentence.'],
+    ['A work trial has ended. What happens to the candidate\'s accounts?', ['They stay open until an offer is signed', 'Record the result and remove access through the Work Trial Access System', 'The candidate is asked to sign out'], 1, 'Record the result and remove their access through the same system that set it up.']
+  ];
+  var quizBox = document.getElementById('quiz'), tally = document.getElementById('quiz-tally'), quizReset = document.getElementById('quiz-reset');
+  var answered = 0, right = 0;
+  function drawTally() {
+    tally.textContent = answered ? right + ' right out of ' + answered + ' answered. ' + (QUIZ.length - answered) + ' to go.' : QUIZ.length + ' questions. Nothing is recorded.';
+    if (answered === QUIZ.length) tally.textContent = 'Finished: ' + right + ' out of ' + QUIZ.length + ' right.';
+    quizReset.hidden = !answered;
+  }
+  function drawQuiz() {
+    answered = 0; right = 0;
+    while (quizBox.firstChild) quizBox.removeChild(quizBox.firstChild);
+    QUIZ.forEach(function (item, qi) {
+      // rotate the options so the right answer is not always in the same place
+      var order = [0, 1, 2].map(function (k) { return (k + qi) % 3; });
+      var card = el('div', 'q');
+      card.appendChild(el('h3', '', (qi + 1) + '. ' + item[0]));
+      var opts = el('div', 'opts'), why = el('p', 'why');
+      why.hidden = true;
+      order.forEach(function (oi) {
+        var b = el('button', '', item[1][oi]);
+        b.type = 'button';
+        b.addEventListener('click', function () {
+          var ok = oi === item[2];
+          answered++; if (ok) right++;
+          Array.prototype.forEach.call(opts.children, function (x, xi) {
+            x.disabled = true;
+            if (order[xi] === item[2]) x.classList.add('right');
+          });
+          if (!ok) b.classList.add('wrong');
+          while (why.firstChild) why.removeChild(why.firstChild);
+          var tag = el('b', ok ? '' : 'no', ok ? 'Correct. ' : 'Not quite. ');
+          why.appendChild(tag);
+          why.appendChild(document.createTextNode(item[3]));
+          why.hidden = false;
+          drawTally();
+        });
+        opts.appendChild(b);
+      });
+      card.appendChild(opts);
+      card.appendChild(why);
+      quizBox.appendChild(card);
+    });
+    drawTally();
+  }
+  quizReset.addEventListener('click', drawQuiz);
+  drawQuiz();
+
+  // ---- copy-ready messages (templates from the Roles tab, loaded from messages.json)
+  var MSG_TYPES = [['email', 'Outreach email'], ['conn', 'LinkedIn connection request'], ['msg', 'LinkedIn message'], ['reply', 'Work trial invite']];
+  var PH_KEY = { '[First Name]': 'first', '[Sender Name]': 'sender', '[Your Name]': 'sender', '[Sender Title]': 'title', '[Your Role]': 'title', '[Job Description Link]': 'jd', '[Scheduling Link]': 'sched', '[Calendar Link]': 'sched', '[Trial Link]': 'trial' };
+  var msgRole = document.getElementById('msg-role'), msgTypes = document.getElementById('msg-types');
+  var msgBody = document.getElementById('msg-body'), msgSubject = document.getElementById('msg-subject'), subjectRow = document.getElementById('msg-subject-row');
+  var msgLeft = document.getElementById('msg-left'), msgCopied = document.getElementById('msg-copied');
+  var fields = {};
+  ['first', 'sender', 'title', 'jd', 'sched', 'trial'].forEach(function (k) { fields[k] = document.getElementById('f-' + k); });
+  var MSGS = null, msgType = 'email';
+  var sender = load('hub.sender') || {};
+  ['sender', 'title', 'sched'].forEach(function (k) { if (sender[k]) fields[k].value = sender[k]; });
+
+  // split text into plain runs and [placeholders], keeping nested brackets together
+  function tokens(text) {
+    var out = [], i = 0, start = 0;
+    while (i < text.length) {
+      if (text[i] === '[') {
+        var depth = 0, j = i;
+        for (; j < text.length; j++) {
+          if (text[j] === '[') depth++;
+          else if (text[j] === ']' && --depth === 0) break;
+        }
+        if (j < text.length) {
+          if (i > start) out.push([text.slice(start, i), false]);
+          out.push([text.slice(i, j + 1), true]);
+          i = start = j + 1;
+          continue;
+        }
+      }
+      i++;
+    }
+    if (start < text.length) out.push([text.slice(start), false]);
+    return out;
+  }
+  function fillSpan(s) {
+    var k = s.getAttribute('data-ph'), v = k ? fields[k].value.trim() : '';
+    s.textContent = v || s.getAttribute('data-token');
+    s.className = v ? 'ph filled' : 'ph';
+  }
+  function renderInto(box, segs) {
+    while (box.firstChild) box.removeChild(box.firstChild);
+    segs.forEach(function (seg) {
+      if (typeof seg !== 'string') {
+        var a = el('a', '', seg[0]);
+        a.href = seg[1];
+        box.appendChild(a);
+        return;
+      }
+      tokens(seg).forEach(function (tk) {
+        if (!tk[1]) { box.appendChild(document.createTextNode(tk[0])); return; }
+        var s = el('span', 'ph', tk[0]);
+        s.setAttribute('data-token', tk[0]);
+        if (PH_KEY[tk[0]]) { s.setAttribute('data-ph', PH_KEY[tk[0]]); fillSpan(s); }
+        box.appendChild(s);
+      });
+    });
+  }
+  function unfilled() {
+    var n = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#msg-subject .ph, #msg-body .ph'), function (s) {
+      var open = /^\[[\s\S]*\]$/.test(s.textContent.trim());
+      if (!s.getAttribute('data-ph')) s.className = open ? 'ph' : 'ph filled';
+      if (open) n++;
+    });
+    return n;
+  }
+  function drawLeft() {
+    var n = unfilled(), bits = [];
+    bits.push(n ? n + (n === 1 ? ' highlighted part' : ' highlighted parts') + ' still to fill.' : 'Nothing left to fill.');
+    if (msgType === 'conn' || msgType === 'msg') bits.push(serialize(msgBody).text.length + ' characters.');
+    msgLeft.textContent = bits.join(' ');
+  }
+  function currentMsg() {
+    if (!MSGS) return null;
+    for (var i = 0; i < MSGS.length; i++) if (MSGS[i].role === msgRole.value) return MSGS[i];
+    return null;
+  }
+  function drawMessage() {
+    var m = currentMsg();
+    msgCopied.textContent = '';
+    if (!m) return;
+    var segs = m[msgType].slice(), subject = null;
+    if (typeof segs[0] === 'string' && segs[0].indexOf('Subject: ') === 0) {
+      var cut = segs[0].indexOf('\n');
+      subject = segs[0].slice(9, cut < 0 ? undefined : cut);
+      segs[0] = cut < 0 ? '' : segs[0].slice(cut).replace(/^\n+/, '');
+    }
+    subjectRow.hidden = subject === null;
+    renderInto(msgSubject, subject === null ? [] : [subject]);
+    renderInto(msgBody, segs);
+    var used = {};
+    Array.prototype.forEach.call(document.querySelectorAll('#msg-subject [data-ph], #msg-body [data-ph]'), function (s) { used[s.getAttribute('data-ph')] = 1; });
+    Array.prototype.forEach.call(document.querySelectorAll('.fills .field'), function (f) { f.hidden = !used[f.getAttribute('data-f')]; });
+    drawLeft();
+  }
+  function drawRoleMessage() {
+    var r = null;
+    ROLES.forEach(function (x) { if (x[0] === msgRole.value) r = x; });
+    fields.jd.value = r && r[5] ? r[5] : '';
+    fields.first.value = '';
+    fields.trial.value = '';
+    drawMessage();
+  }
+  MSG_TYPES.forEach(function (mt) {
+    var b = el('button', '', mt[1]);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', mt[0] === msgType ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      msgType = mt[0];
+      Array.prototype.forEach.call(msgTypes.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
+      drawMessage();
+    });
+    msgTypes.appendChild(b);
+  });
+  Object.keys(fields).forEach(function (k) {
+    fields[k].addEventListener('input', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('#msg-subject [data-ph="' + k + '"], #msg-body [data-ph="' + k + '"]'), fillSpan);
+      if (k === 'sender' || k === 'title' || k === 'sched') { sender[k] = fields[k].value.trim(); save('hub.sender', sender); }
+      msgCopied.textContent = '';
+      drawLeft();
+    });
+  });
+  [msgBody, msgSubject].forEach(function (box) {
+    box.setAttribute('contenteditable', 'plaintext-only');
+    if (box.contentEditable !== 'plaintext-only') box.setAttribute('contenteditable', 'true');
+    box.addEventListener('input', function () { msgCopied.textContent = ''; drawLeft(); });
+  });
+  msgSubject.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+  msgRole.addEventListener('change', drawRoleMessage);
+
+  // turn the edited box into clean HTML and plain text
+  function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function serialize(box) {
+    var html = '', text = '';
+    function walk(node, first) {
+      Array.prototype.forEach.call(node.childNodes, function (c, i) {
+        if (c.nodeType === 3) { html += esc(c.nodeValue).replace(/\n/g, '<br>'); text += c.nodeValue; }
+        else if (c.nodeName === 'BR') { html += '<br>'; text += '\n'; }
+        else if (c.nodeName === 'A') {
+          var label = c.textContent, url = c.getAttribute('href');
+          html += '<a href="' + esc(url) + '">' + esc(label) + '</a>';
+          text += /^\S+\.\S+$/.test(label) ? label : label + ' (' + url + ')';
+        } else {
+          if (c.nodeName === 'DIV' && (i > 0 || !first)) { html += '<br>'; text += '\n'; }
+          walk(c, false);
+        }
+      });
+    }
+    walk(box, true);
+    return { html: html, text: text };
+  }
+  function copyOut(out, done) {
+    var ok = false;
+    function onCopy(e) {
+      e.clipboardData.setData('text/html', out.html);
+      e.clipboardData.setData('text/plain', out.text);
+      e.preventDefault();
+      ok = true;
+    }
+    document.addEventListener('copy', onCopy);
+    try { document.execCommand('copy'); } catch (e) {}
+    document.removeEventListener('copy', onCopy);
+    if (ok) { done(true); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out.text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  }
+  function wireCopy(btn, box, what) {
+    btn.addEventListener('click', function () {
+      var n = unfilled();
+      copyOut(serialize(box), function (ok) {
+        msgCopied.textContent = !ok ? 'Copy was blocked here. Select the text and copy it by hand.' : what + ' copied.' + (n ? ' ' + n + (n === 1 ? ' highlighted part was' : ' highlighted parts were') + ' still unfilled.' : '');
+      });
+    });
+  }
+  wireCopy(document.getElementById('copy-body'), msgBody, 'Message');
+  wireCopy(document.getElementById('copy-subject'), msgSubject, 'Subject');
+
+  fetch('messages.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+    MSGS = data;
+    data.forEach(function (m) { var o = el('option', '', m.role); o.value = m.role; msgRole.appendChild(o); });
+    drawRoleMessage();
+  }).catch(function () {
+    msgBody.textContent = 'The message templates could not be loaded. Reload the page, or open the Roles tab for the text.';
+    msgBody.setAttribute('contenteditable', 'false');
+  });
+
+  // ---- press / to jump to search
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (e.key === '/' && tag !== 'input' && tag !== 'select' && tag !== 'textarea' && !e.target.isContentEditable) { e.preventDefault(); q.focus(); }
+  });
+
+  // ---- side menu highlight
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.side a'));
+  var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function mark() {
+    var y = window.scrollY + 120, on = 0;
+    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) on = i; });
+    navLinks.forEach(function (a, i) { a.classList.toggle('on', i === on); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script>
+</body>
+</html>
